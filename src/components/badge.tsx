@@ -58,11 +58,19 @@ export function AvailabilityLine({
   profileType: string;
   variant?: "type" | "availability";
 }) {
-  if (variant === "type" && profileType === "POTENTIAL") {
+  if (availability === "UNAVAILABLE") {
+    return (
+      <span className="inline-flex items-center gap-1.5 text-2xs uppercase tracking-[0.08em] text-ink-faint">
+        <span className="h-1.5 w-1.5 rounded-full bg-ink-faint/60" />
+        Mentorship unavailable
+      </span>
+    );
+  }
+  if (profileType === "POTENTIAL") {
     return (
       <span className="inline-flex items-center gap-1.5 text-2xs uppercase tracking-[0.08em] text-ink-faint">
         <span className="h-1.5 w-1.5 rounded-full bg-ink-faint" />
-        {PROFILE_TYPE_LABELS.POTENTIAL}
+        Mentorship willingness unknown
       </span>
     );
   }

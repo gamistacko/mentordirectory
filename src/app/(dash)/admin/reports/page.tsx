@@ -48,13 +48,16 @@ export default async function AdminReportsPage() {
                     </Link>
                     <StatusPill status={report.status} />
                     <span className="rounded-full border border-line px-1.5 py-0.5 text-2xs uppercase tracking-[0.08em] text-ink-soft">
+                      {report.requestType}
+                    </span>
+                    <span className="rounded-full border border-line px-1.5 py-0.5 text-2xs uppercase tracking-[0.08em] text-ink-soft">
                       {report.reason}
                     </span>
                   </div>
                   <p className="mt-1.5 text-[13px] leading-6 text-ink-soft">{report.description}</p>
                   <p className="mt-1 font-mono text-[10px] text-ink-faint">
-                    Reported by {report.reporter?.name || "a former user"} · {formatDate(report.createdAt)} ·
-                    profile is {report.mentor.status.toLowerCase()}
+                    {report.reporter ? `Reported by ${report.reporter.name}` : `Requester: ${report.reporterEmail || "anonymous"}`} ·{" "}
+                    {formatDate(report.createdAt)} · profile is {report.mentor.status.toLowerCase()}
                   </p>
                 </div>
                 {report.status === "OPEN" ? (

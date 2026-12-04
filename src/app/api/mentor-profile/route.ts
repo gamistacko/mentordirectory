@@ -97,6 +97,12 @@ export async function PUT(request: Request) {
     availability: data.availability,
     acceptingRequests: data.acceptingRequests && data.availability !== "UNAVAILABLE",
     profileType: data.profileType,
+    mentorshipStatus:
+      data.availability === "UNAVAILABLE"
+        ? ("UNAVAILABLE" as const)
+        : data.profileType === "OPEN" && data.acceptingRequests && data.availability !== "UNAVAILABLE"
+          ? ("OPEN_TO_MENTORSHIP" as const)
+          : ("POTENTIAL" as const),
     links: data.links || {},
     searchText,
     lastActiveAt: new Date(),

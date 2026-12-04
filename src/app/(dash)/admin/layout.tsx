@@ -21,6 +21,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       eyebrow="Administration"
       nav={[
         { href: "/admin", label: "Overview" },
+        { href: "/admin/research", label: "Research" },
         { href: "/admin/mentors", label: "Mentors", count: pendingMentors },
         { href: "/admin/users", label: "Users" },
         { href: "/admin/suggestions", label: "Suggestions", count: newSuggestions },

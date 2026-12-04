@@ -38,8 +38,10 @@ model Mentor {
   name              String
   slug              String         @unique
   photoUrl          String?
+  imageSourceUrl    String?
   headline          String
   company           String?
+  country           String?
   location          String?
   bio               String         @db.Text
   expertise         String[]
@@ -53,6 +55,7 @@ model Mentor {
   availability      Availability   @default(OPEN)
   acceptingRequests Boolean        @default(true)
   profileType       ProfileType    @default(OPEN)
+  mentorshipStatus  MentorshipStatus @default(POTENTIAL)
   verification      Verification   @default(UNVERIFIED)
   status            MentorStatus   @default(PENDING)
   featured          Boolean        @default(false)
@@ -64,6 +67,21 @@ model Mentor {
   createdAt         DateTime       @default(now())
   updatedAt         DateTime       @updatedAt
 
+  // Public professional contact channels, each mirrored by a MentorContact row
+  // that carries its own source URL and verification status.
+  professionalEmail String?
+  linkedinUrl       String?
+  websiteUrl        String?
+  xUrl              String?
+  githubUrl         String?
+  contactFormUrl    String?
+
+  // Research and verification workflow.
+  researchStatus        ResearchStatus @default(DISCOVERED)
+  researchNotes         String?        @db.Text
+  verificationChecklist Json?
+  lastVerifiedAt        DateTime?
+
   experiences  Experience[]
   educations   Education[]
   achievements Achievement[]
@@ -71,6 +89,8 @@ model Mentor {
   savedBy      SavedMentor[]
   requests     MentorshipRequest[]
   reports      Report[]
+  sources      MentorSource[]
+  contacts     MentorContact[]
 
   @@index([status, profileType])
   @@index([status, createdAt])
@@ -79,6 +99,45 @@ model Mentor {
   @@index([lastActiveAt])
   @@index([name])
   @@index([createdAt])
+  @@index([country])
+  @@index([mentorshipStatus])
+  @@index([verification])
+  @@index([researchStatus])
+  @@index([professionalEmail])
+}
+
+model MentorSource {
+  id                   String     @id @default(cuid())
+  mentorId             String
+  mentor               Mentor     @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  sourceUrl            String
+  sourceType           SourceType @default(OTHER)
+  informationSupported String?    @db.Text
+  checkedAt            DateTime   @default(now())
+  verificationNotes    String?    @db.Text
+  createdAt            DateTime   @default(now())
+
+  @@unique([mentorId, sourceUrl])
+  @@index([mentorId])
+  @@index([sourceType])
+  @@index([checkedAt])
+}
+
+model MentorContact {
+  id                 String       @id @default(cuid())
+  mentorId           String
+  mentor             Mentor       @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  contactType        ContactType
+  contactValue       String
+  sourceUrl          String?
+  verificationStatus Verification @default(UNVERIFIED)
+  lastCheckedAt      DateTime     @default(now())
+  createdAt          DateTime     @default(now())
+
+  @@unique([mentorId, contactType, contactValue])
+  @@index([mentorId])
+  @@index([contactType])
+  @@index([verificationStatus])
 }
 
 model Experience {
@@ -178,17 +237,20 @@ model MentorSuggestion {
 }
 
 model Report {
-  id          String       @id @default(cuid())
-  reporterId  String?
-  reporter    User?        @relation(fields: [reporterId], references: [id], onDelete: SetNull)
-  mentorId    String
-  mentor      Mentor       @relation(fields: [mentorId], references: [id], onDelete: Cascade)
-  reason      String
-  description String       @db.Text
-  status      ReportStatus @default(OPEN)
-  createdAt   DateTime     @default(now())
+  id            String       @id @default(cuid())
+  reporterId    String?
+  reporter      User?        @relation(fields: [reporterId], references: [id], onDelete: SetNull)
+  mentorId      String
+  mentor        Mentor       @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  requestType   String       @default("CONCERN")
+  reporterEmail String?
+  reason        String
+  description   String       @db.Text
+  status        ReportStatus @default(OPEN)
+  createdAt     DateTime     @default(now())
 
   @@index([status])
+  @@index([requestType])
 }
 
 model Announcement {
@@ -227,7 +289,43 @@ enum MentorStatus {
 
 enum Verification {
   UNVERIFIED
+  PARTIALLY_VERIFIED
   VERIFIED
+}
+
+enum ResearchStatus {
+  DISCOVERED
+  RESEARCHING
+  READY_FOR_REVIEW
+  APPROVED
+  REJECTED
+  NEEDS_REVERIFICATION
+  ARCHIVED
+}
+
+enum SourceType {
+  OFFICIAL_WEBSITE
+  COMPANY_PAGE
+  TEAM_PAGE
+  LINKEDIN
+  UNIVERSITY_PAGE
+  PORTFOLIO
+  PUBLICATION
+  SOCIAL_ACCOUNT
+  CONFERENCE
+  NEWS
+  OTHER
+}
+
+enum ContactType {
+  EMAIL
+  LINKEDIN
+  WEBSITE
+  CONTACT_FORM
+  X
+  GITHUB
+  COMPANY
+  OTHER
 }
 
 enum Availability {
@@ -240,11 +338,18 @@ enum MentorshipType {
   FREE
   PAID
   BOTH
+  UNKNOWN
 }
 
 enum ProfileType {
   OPEN
   POTENTIAL
+}
+
+enum MentorshipStatus {
+  OPEN_TO_MENTORSHIP
+  POTENTIAL
+  UNAVAILABLE
 }
 
 enum RequestStatus {

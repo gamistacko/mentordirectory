@@ -5,6 +5,7 @@ import { cache } from "react";
 import Avatar from "@/components/avatar";
 import { AvailabilityLine, Badge, VerifiedMark } from "@/components/badge";
 import MentorActions from "@/components/mentor-actions";
+import MentorContactActions from "@/components/mentor-contact-actions";
 import MentorProfileBody from "@/components/mentor-profile-body";
 import MentorProfileSidebar from "@/components/mentor-profile-sidebar";
 import { getPublishedMentor } from "@/lib/mentors";
@@ -137,7 +138,8 @@ export default async function MentorPage({ params }: { params: { slug: string } 
               </div>
             </div>
 
-            <div>
+            <div className="space-y-3">
+              <MentorContactActions mentor={mentor} />
               <MentorActions mentor={mentor} signedIn={Boolean(user)} initialSaved={saved} />
             </div>
           </div>

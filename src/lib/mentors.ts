@@ -10,6 +10,7 @@ export const MENTOR_CARD_SELECT = {
   photoUrl: true,
   headline: true,
   company: true,
+  country: true,
   location: true,
   bio: true,
   expertise: true,
@@ -32,6 +33,7 @@ export type MentorSearchParams = {
   role?: string;
   minYears?: string;
   location?: string;
+  country?: string;
   availability?: string;
   format?: string;
   open?: string;
@@ -63,6 +65,7 @@ export function mentorWhere(params: MentorSearchParams): Prisma.MentorWhereInput
   if (params.expertise) where.expertise = { has: params.expertise };
   if (params.role) where.roles = { has: params.role };
   if (params.location) where.location = { contains: params.location, mode: "insensitive" };
+  if (params.country) where.country = { equals: params.country, mode: "insensitive" };
   const minYears = Number(params.minYears);
   if (params.minYears && Number.isFinite(minYears)) where.yearsExperience = { gte: minYears };
   if (params.availability) where.availability = { in: params.availability.split(",").filter(Boolean) as never };
@@ -80,7 +83,7 @@ export function mentorWhere(params: MentorSearchParams): Prisma.MentorWhereInput
  */
 const getFacets = unstable_cache(
   async () => {
-    const [industries, expertise, roles] = await Promise.all([
+    const [industries, expertise, roles, countries] = await Promise.all([
       prisma.$queryRaw<{ value: string }[]>`
         SELECT DISTINCT unnest("industries") AS value
         FROM "Mentor" WHERE "status"::text = 'PUBLISHED' ORDER BY value`,
@@ -90,11 +93,17 @@ const getFacets = unstable_cache(
       prisma.$queryRaw<{ value: string }[]>`
         SELECT DISTINCT unnest("roles") AS value
         FROM "Mentor" WHERE "status"::text = 'PUBLISHED' ORDER BY value`,
+      prisma.$queryRaw<{ value: string }[]>`
+        SELECT DISTINCT "country" AS value
+        FROM "Mentor"
+        WHERE "status"::text = 'PUBLISHED' AND "country" IS NOT NULL AND "country" <> ''
+        ORDER BY value`,
     ]);
     return {
       industries: industries.map((row) => row.value),
       expertise: expertise.map((row) => row.value),
       roles: roles.map((row) => row.value),
+      countries: countries.map((row) => row.value),
     };
   },
   ["mentor-facets"],
@@ -148,6 +157,8 @@ export const MENTOR_PROFILE_INCLUDE = {
   educations: { orderBy: { sortOrder: "asc" } },
   achievements: { orderBy: { sortOrder: "asc" } },
   categories: { orderBy: { sortOrder: "asc" } },
+  sources: { orderBy: { checkedAt: "desc" } },
+  contacts: { orderBy: { lastCheckedAt: "desc" } },
 } satisfies Prisma.MentorInclude;
 
 export type MentorProfile = Prisma.MentorGetPayload<{ include: typeof MENTOR_PROFILE_INCLUDE }>;
@@ -168,10 +179,36 @@ export async function getCategoriesWithCounts() {
   return categories;
 }
 
+export type MentorshipClassification = "OPEN_TO_MENTORSHIP" | "POTENTIAL" | "UNAVAILABLE";
+
+/**
+ * Mentorship classification is derived, never assumed. A person only becomes
+ * "open to mentorship" when the record explicitly says so.
+ */
+export function mentorshipStatusOf(mentor: {
+  mentorshipStatus?: string;
+  profileType: string;
+  availability: string;
+  acceptingRequests: boolean;
+}): MentorshipClassification {
+  if (mentor.mentorshipStatus === "OPEN_TO_MENTORSHIP") return "OPEN_TO_MENTORSHIP";
+  if (mentor.mentorshipStatus === "UNAVAILABLE") return "UNAVAILABLE";
+  if (mentor.mentorshipStatus === "POTENTIAL") return "POTENTIAL";
+  if (mentor.availability === "UNAVAILABLE") return "UNAVAILABLE";
+  if (mentor.profileType === "OPEN" && mentor.acceptingRequests) return "OPEN_TO_MENTORSHIP";
+  return "POTENTIAL";
+}
+
+/** Only contacts with a verified status are shown as primary actions. */
+export function isContactVerified(contact: { verificationStatus: string }) {
+  return contact.verificationStatus === "VERIFIED";
+}
+
 export function buildSearchText(input: {
   name: string;
   headline: string;
   company?: string | null;
+  country?: string | null;
   location?: string | null;
   bio: string;
   expertise: string[];
@@ -183,6 +220,7 @@ export function buildSearchText(input: {
     input.name,
     input.headline,
     input.company || "",
+    input.country || "",
     input.location || "",
     input.bio,
     ...input.expertise,

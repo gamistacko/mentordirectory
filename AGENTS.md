@@ -76,6 +76,35 @@ The directory is designed for 100k+ profiles, most of which never sign up.
 - `photoUrl` drives real profile pictures (a hosted URL or object-storage URL). Without one the UI
   falls back to a neutral monogram. No placeholder portraits are seeded.
 
+## Verified directory model
+
+- `Mentor.verification` is `VERIFIED`, `PARTIALLY_VERIFIED` or `UNVERIFIED`. The import
+  pipeline only publishes `VERIFIED` records; partial records stay in the admin research
+  queue until a second independent source is recorded.
+- Every professional claim is backed by `MentorSource` rows (source URL, source type, what it
+  supports, checked date). Every public contact field is mirrored by a `MentorContact` row with
+  its own source URL and verification status. Contact details are never guessed.
+- `researchStatus` tracks the workflow: `DISCOVERED` → `RESEARCHING` → `READY_FOR_REVIEW` →
+  `APPROVED` / `REJECTED` / `NEEDS_REVERIFICATION` / `ARCHIVED`.
+- Mentorship classification is derived from `profileType`, `availability` and
+  `acceptingRequests`. A person is only shown as open to mentorship when the record explicitly
+  says so; everyone else is a potential mentor with unknown willingness.
+- `photoUrl` requires `imageSourceUrl`. Without a lawfully sourced photograph the UI shows a
+  neutral monogram, never a stock or generated portrait.
+
+## Research pipeline
+
+- `data/mentors.jsonl` holds the researched batch, one real person per line.
+- `npm run db:import -- ./data/mentors.jsonl --dry-run` validates without writing. The gate
+  refuses a record with no source URL, a `VERIFIED` record with fewer than two independent
+  sources, a photo without an image source, or a contact field without its own source.
+- `npm run db:export -- ./data/export.jsonl` writes the same shape back out, including sources,
+  contacts and research metadata.
+- `/admin/research` is the research queue and dashboard. Every number is a live database count.
+  Milestones (100 / 250 / 500 / 750 / 1,000 verified) only advance when verified records exist.
+- The first batch is deliberately small: 6 verified profiles and 3 partial records waiting for a
+  second source. Never fill the gap with invented people or details; report the real count.
+
 ## Notes
 
 - Profile photographs are optional URLs; without one the UI renders a deterministic

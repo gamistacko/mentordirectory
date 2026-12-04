@@ -13,6 +13,7 @@ export const MENTORSHIP_TYPE_LABELS: Record<string, string> = {
   FREE: "Free guidance",
   PAID: "Paid mentorship",
   BOTH: "Free and paid",
+  UNKNOWN: "Not specified",
 };
 
 export const FORMAT_LABELS: Record<string, string> = {
@@ -49,6 +50,59 @@ export const REPORT_REASONS = [
   "Spam",
   "Other concern",
 ];
+
+export const VERIFICATION_LABELS: Record<string, string> = {
+  VERIFIED: "Verified",
+  PARTIALLY_VERIFIED: "Partially verified",
+  UNVERIFIED: "Unverified",
+};
+
+export const RESEARCH_STATUS_LABELS: Record<string, string> = {
+  DISCOVERED: "Discovered",
+  RESEARCHING: "Researching",
+  READY_FOR_REVIEW: "Ready for review",
+  APPROVED: "Approved",
+  REJECTED: "Rejected",
+  NEEDS_REVERIFICATION: "Needs re-verification",
+  ARCHIVED: "Archived",
+};
+
+export const SOURCE_TYPE_LABELS: Record<string, string> = {
+  OFFICIAL_WEBSITE: "Official website",
+  COMPANY_PAGE: "Company page",
+  TEAM_PAGE: "Team page",
+  LINKEDIN: "LinkedIn",
+  UNIVERSITY_PAGE: "University page",
+  PORTFOLIO: "Portfolio",
+  PUBLICATION: "Publication",
+  SOCIAL_ACCOUNT: "Social account",
+  CONFERENCE: "Conference profile",
+  NEWS: "News article",
+  OTHER: "Other source",
+};
+
+export const CONTACT_TYPE_LABELS: Record<string, string> = {
+  EMAIL: "Professional email",
+  LINKEDIN: "LinkedIn",
+  WEBSITE: "Website",
+  CONTACT_FORM: "Contact form",
+  X: "X",
+  GITHUB: "GitHub",
+  COMPANY: "Company",
+  OTHER: "Other",
+};
+
+/** The three mentorship classifications. Willingness is never assumed. */
+export const MENTORSHIP_STATUS_LABELS: Record<string, string> = {
+  OPEN_TO_MENTORSHIP: "Open to mentorship",
+  POTENTIAL: "Potential mentor",
+  UNAVAILABLE: "Mentorship unavailable",
+};
+
+export const CORRECTION_REQUEST_TYPES = ["Correction", "Removal request", "Other concern"];
+
+/** Verified-profile milestones. Progress is read from the database, never simulated. */
+export const VERIFICATION_MILESTONES = [100, 250, 500, 750, 1000];
 
 export const COMMUNICATION_METHODS = ["Email", "Video call", "Phone", "In-app", "LinkedIn"];
 

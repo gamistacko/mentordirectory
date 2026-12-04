@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { REPORT_REASONS } from "@/lib/constants";
+import { CORRECTION_REQUEST_TYPES, REPORT_REASONS } from "@/lib/constants";
 
 export default function ReportDialog({ mentorId, signedIn }: { mentorId: string; signedIn: boolean }) {
   const [open, setOpen] = useState(false);
+  const [requestType, setRequestType] = useState("Correction");
   const [reason, setReason] = useState(REPORT_REASONS[0]);
+  const [email, setEmail] = useState("");
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
@@ -17,11 +19,17 @@ export default function ReportDialog({ mentorId, signedIn }: { mentorId: string;
     const response = await fetch("/api/reports", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mentorId, reason, description }),
+      body: JSON.stringify({
+        mentorId,
+        requestType,
+        reason,
+        description,
+        reporterEmail: email || undefined,
+      }),
     });
     const data = (await response.json().catch(() => ({}))) as { error?: string };
     if (!response.ok) {
-      setError(data.error || "Could not send the report.");
+      setError(data.error || "Could not send the request.");
       setStatus("idle");
       return;
     }
@@ -35,7 +43,7 @@ export default function ReportDialog({ mentorId, signedIn }: { mentorId: string;
         onClick={() => setOpen(true)}
         className="text-[11px] text-ink-faint underline decoration-line underline-offset-4 hover:text-ink"
       >
-        Report this profile
+        Request a correction or removal
       </button>
 
       {open ? (
@@ -49,7 +57,7 @@ export default function ReportDialog({ mentorId, signedIn }: { mentorId: string;
           >
             <div className="flex items-start justify-between">
               <h2 id="report-title" className="font-serif text-xl text-ink">
-                Report a concern
+                Correction or removal
               </h2>
               <button
                 type="button"
@@ -60,17 +68,30 @@ export default function ReportDialog({ mentorId, signedIn }: { mentorId: string;
               </button>
             </div>
 
-            {!signedIn ? (
+            {status === "sent" ? (
               <p className="mt-4 text-[13px] leading-6 text-ink-soft">
-                Please sign in to report a profile. Reports are reviewed by the directory team.
-              </p>
-            ) : status === "sent" ? (
-              <p className="mt-4 text-[13px] leading-6 text-ink-soft">
-                Thank you — the report has been logged and will be reviewed. We do not share reporter
-                details with the mentor.
+                Thank you. Your request has been logged for review. We do not share requester
+                details publicly.
               </p>
             ) : (
               <form onSubmit={submit} className="mt-4 space-y-4">
+                <div>
+                  <label htmlFor="request-type" className="label">
+                    Request type
+                  </label>
+                  <select
+                    id="request-type"
+                    value={requestType}
+                    onChange={(event) => setRequestType(event.target.value)}
+                    className="field"
+                  >
+                    {["Correction", "Removal request", "Other concern"].map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 <div>
                   <label htmlFor="report-reason" className="label">
                     Reason
@@ -88,6 +109,25 @@ export default function ReportDialog({ mentorId, signedIn }: { mentorId: string;
                     ))}
                   </select>
                 </div>
+                {!signedIn ? (
+                  <div>
+                    <label htmlFor="report-email" className="label">
+                      Your email (so we can reply)
+                    </label>
+                    <input
+                      id="report-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(event) => setEmail(event.target.value)}
+                      className="field"
+                      placeholder="you@example.com"
+                    />
+                    <p className="mt-1 text-[10px] leading-4 text-ink-faint">
+                      Only used to follow up on this request. It is not published.
+                    </p>
+                  </div>
+                ) : null}
                 <div>
                   <label htmlFor="report-description" className="label">
                     What should we look at?
@@ -105,7 +145,7 @@ export default function ReportDialog({ mentorId, signedIn }: { mentorId: string;
                 </div>
                 {error ? <p className="text-[12.5px] text-destructive">{error}</p> : null}
                 <button type="submit" disabled={status === "sending"} className="btn-solid w-full">
-                  {status === "sending" ? "Sending…" : "Send report"}
+                  {status === "sending" ? "Sending…" : "Send request"}
                 </button>
               </form>
             )}

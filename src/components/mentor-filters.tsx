@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
-type Facets = { industries: string[]; expertise: string[]; roles: string[] };
+type Facets = { industries: string[]; expertise: string[]; roles: string[]; countries?: string[] };
 
 function Select({
   name,
@@ -62,7 +62,7 @@ export function MentorFilters({ facets }: { facets: Facets }) {
     ...values.map((value) => ({ value, label: value })),
   ];
 
-  const activeCount = ["industry", "expertise", "role", "minYears", "location", "availability", "format", "open", "verified"].filter(
+  const activeCount = ["industry", "expertise", "role", "minYears", "location", "country", "availability", "format", "open", "verified"].filter(
     (key) => searchParams.get(key),
   ).length;
 
@@ -143,6 +143,16 @@ export function MentorFilters({ facets }: { facets: Facets }) {
         ]}
         onChange={(value) => apply({ minYears: value })}
       />
+
+      {(facets.countries ?? []).length > 0 ? (
+        <Select
+          name="country"
+          label="Country"
+          value={current("country")}
+          options={toOptions(facets.countries ?? [], "All countries")}
+          onChange={(value) => apply({ country: value })}
+        />
+      ) : null}
 
       <div>
         <label htmlFor="filter-location" className="label">

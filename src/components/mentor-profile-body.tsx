@@ -1,4 +1,5 @@
 import { formatDate } from "@/lib/utils";
+import { SOURCE_TYPE_LABELS } from "@/lib/constants";
 import type { MentorProfile } from "@/lib/mentors";
 
 function Section({
@@ -110,6 +111,38 @@ export default function MentorProfileBody({ mentor }: { mentor: MentorProfile })
               </li>
             ))}
           </ul>
+        </Section>
+      ) : null}
+
+      {mentor.sources.length > 0 ? (
+        <Section index="06" title="Sources & verification">
+          <ul className="space-y-3">
+            {mentor.sources.map((source) => (
+              <li key={source.id} className="border-b border-line pb-3 last:border-0 last:pb-0">
+                <a
+                  href={source.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="break-all text-[13px] text-ink-soft underline decoration-line underline-offset-2 hover:text-ink"
+                >
+                  {source.sourceUrl}
+                </a>
+                <p className="mt-1 text-[11px] uppercase tracking-[0.06em] text-ink-faint">
+                  {SOURCE_TYPE_LABELS[source.sourceType] || "Source"} · checked {formatDate(source.checkedAt)}
+                </p>
+                {source.informationSupported ? (
+                  <p className="mt-1 text-[12px] leading-5 text-ink-soft">{source.informationSupported}</p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 rounded-lg border border-line bg-surface px-3.5 py-3 text-[11px] leading-5 text-ink-faint">
+            Verification means this person&apos;s identity and professional details were checked
+            against the public sources above. It does not mean the person has endorsed this
+            directory or agreed to provide mentorship. Contact details are shown only where they
+            were publicly published. If something is wrong, use the correction or removal request
+            on this page.
+          </p>
         </Section>
       ) : null}
 
