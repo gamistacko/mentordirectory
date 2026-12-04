@@ -1,0 +1,265 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  image        String?
+  role         Role          @default(USER)
+  status       AccountStatus @default(ACTIVE)
+  interests    String[]
+  industries   String[]
+  careerGoals  String?       @db.Text
+  location     String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  mentors     Mentor[]
+  saved       SavedMentor[]
+  requests    MentorshipRequest[] @relation("requester")
+  suggestions MentorSuggestion[]
+  reports     Report[]
+
+  @@index([role])
+}
+
+model Mentor {
+  id                String         @id @default(cuid())
+  userId            String?        @unique
+  user              User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name              String
+  slug              String         @unique
+  photoUrl          String?
+  headline          String
+  company           String?
+  location          String?
+  bio               String         @db.Text
+  expertise         String[]
+  industries        String[]
+  roles             String[]
+  yearsExperience   Int            @default(0)
+  helpTopics        String[]
+  menteePreferences String?        @db.Text
+  format            String[]
+  mentorshipType    MentorshipType @default(BOTH)
+  availability      Availability   @default(OPEN)
+  acceptingRequests Boolean        @default(true)
+  profileType       ProfileType    @default(OPEN)
+  verification      Verification   @default(UNVERIFIED)
+  status            MentorStatus   @default(PENDING)
+  featured          Boolean        @default(false)
+  featuredRank      Int            @default(0)
+  links             Json?
+  searchText        String         @default("") @db.Text
+  views             Int            @default(0)
+  lastActiveAt      DateTime       @default(now())
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  experiences  Experience[]
+  educations   Education[]
+  achievements Achievement[]
+  categories   Category[]
+  savedBy      SavedMentor[]
+  requests     MentorshipRequest[]
+  reports      Report[]
+
+  @@index([status, profileType])
+  @@index([featured])
+  @@index([yearsExperience])
+  @@index([createdAt])
+}
+
+model Experience {
+  id          String  @id @default(cuid())
+  mentorId    String
+  mentor      Mentor  @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  position    String
+  company     String
+  startYear   Int?
+  endYear     Int?
+  current     Boolean @default(false)
+  description String? @db.Text
+  sortOrder   Int     @default(0)
+}
+
+model Education {
+  id            String  @id @default(cuid())
+  mentorId      String
+  mentor        Mentor  @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  institution   String
+  qualification String
+  field         String?
+  startYear     Int?
+  endYear       Int?
+  sortOrder     Int     @default(0)
+}
+
+model Achievement {
+  id          String  @id @default(cuid())
+  mentorId    String
+  mentor      Mentor  @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  title       String
+  description String? @db.Text
+  year        Int?
+  sortOrder   Int     @default(0)
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  description String   @db.Text
+  icon        String   @default("")
+  active      Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  mentors     Mentor[]
+}
+
+model SavedMentor {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mentorId  String
+  mentor    Mentor   @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, mentorId])
+  @@index([userId])
+}
+
+model MentorshipRequest {
+  id           String        @id @default(cuid())
+  requesterId  String
+  requester    User          @relation("requester", fields: [requesterId], references: [id], onDelete: Cascade)
+  mentorId     String
+  mentor       Mentor        @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  introduction String        @db.Text
+  guidance     String        @db.Text
+  reason       String        @db.Text
+  method       String
+  status       RequestStatus @default(PENDING)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([requesterId])
+  @@index([mentorId, status])
+}
+
+model MentorSuggestion {
+  id            String           @id @default(cuid())
+  submittedById String?
+  submittedBy   User?            @relation(fields: [submittedById], references: [id], onDelete: SetNull)
+  personName    String
+  title         String?
+  company       String?
+  profileUrl    String?
+  website       String?
+  expertise     String?
+  reason        String           @db.Text
+  extra         String?          @db.Text
+  status        SuggestionStatus @default(NEW)
+  adminNotes    String?          @db.Text
+  createdAt     DateTime         @default(now())
+
+  @@index([status])
+}
+
+model Report {
+  id          String       @id @default(cuid())
+  reporterId  String?
+  reporter    User?        @relation(fields: [reporterId], references: [id], onDelete: SetNull)
+  mentorId    String
+  mentor      Mentor       @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  reason      String
+  description String       @db.Text
+  status      ReportStatus @default(OPEN)
+  createdAt   DateTime     @default(now())
+
+  @@index([status])
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  message   String   @db.Text
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Page {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  body      String   @db.Text
+  updatedAt DateTime @updatedAt
+}
+
+enum Role {
+  USER
+  MENTOR
+  ADMIN
+}
+
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum MentorStatus {
+  DRAFT
+  PENDING
+  PUBLISHED
+  HIDDEN
+  SUSPENDED
+}
+
+enum Verification {
+  UNVERIFIED
+  VERIFIED
+}
+
+enum Availability {
+  OPEN
+  SELECTIVE
+  UNAVAILABLE
+}
+
+enum MentorshipType {
+  FREE
+  PAID
+  BOTH
+}
+
+enum ProfileType {
+  OPEN
+  POTENTIAL
+}
+
+enum RequestStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  WITHDRAWN
+}
+
+enum SuggestionStatus {
+  NEW
+  REVIEWED
+  APPROVED
+  REJECTED
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}

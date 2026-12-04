@@ -1,0 +1,62 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: mentor
+      POSTGRES_PASSWORD: mentor_local_dev_password
+      POSTGRES_DB: mentor_directory
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mentor -d mentor_directory"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: on-failure
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - next_cache:/app/.next
+    environment:
+      DATABASE_URL: postgresql://mentor:mentor_local_dev_password@db:5432/mentor_directory?schema=public
+      SITE_URL: ${SITE_URL:-https://bravoinsights.bravoserv.com.br}
+      BASE44_PREVIEW_MODE: ${BASE44_PREVIEW_MODE:-}
+      NEXT_TELEMETRY_DISABLED: "1"
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
+    env_file:
+      - /run/base44/app.env
+    depends_on:
+      db:
+        condition: service_healthy
+    command:
+      - sh
+      - -ec
+      - |
+        npm install --no-audit --no-fund
+        npx prisma generate
+        npx prisma db push --skip-generate
+        npm run db:seed
+        exec npm run dev
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - node -e "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 120s
+    restart: on-failure
+
+volumes:
+  db_data:
+  node_modules:
+  next_cache:
