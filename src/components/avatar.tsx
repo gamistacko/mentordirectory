@@ -1,4 +1,4 @@
-import { cn, initials, tintFor } from "@/lib/utils";
+import { cn, initials } from "@/lib/utils";
 
 type AvatarProps = {
   name: string;
@@ -19,7 +19,7 @@ export default function Avatar({ name, src, size = 56, className }: AvatarProps)
         width={size}
         height={size}
         loading="lazy"
-        className={cn("shrink-0 rounded-[2px] object-cover", className)}
+        className={cn("shrink-0 rounded-full border border-line bg-accent-wash object-cover", className)}
         style={style}
       />
     );
@@ -28,12 +28,15 @@ export default function Avatar({ name, src, size = 56, className }: AvatarProps)
   return (
     <div
       aria-hidden
-      className={cn("flex shrink-0 items-center justify-center rounded-[2px]", className)}
-      style={{ ...style, backgroundColor: tintFor(name), boxShadow: "inset 0 0 0 1px rgba(23,22,20,0.06)" }}
+      className={cn(
+        "flex shrink-0 items-center justify-center rounded-full border border-line bg-accent-wash",
+        className,
+      )}
+      style={style}
     >
       <span
-        className="font-serif text-ink/60"
-        style={{ fontSize: Math.round(size * 0.34), letterSpacing: "0.02em" }}
+        className="font-medium text-ink-soft"
+        style={{ fontSize: Math.round(size * 0.32), letterSpacing: "0.01em" }}
       >
         {initials(name)}
       </span>

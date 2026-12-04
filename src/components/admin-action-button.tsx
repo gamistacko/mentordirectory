@@ -51,7 +51,7 @@ export default function AdminActionButton({
         type="button"
         onClick={run}
         disabled={busy}
-        className={cn("rounded-[2px] transition-colors disabled:opacity-50", styles[tone])}
+        className={cn("rounded-full transition-colors disabled:opacity-50", styles[tone])}
       >
         {busy ? "…" : label}
       </button>

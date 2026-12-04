@@ -21,18 +21,9 @@ export function initials(name: string) {
     .join("");
 }
 
-/** Deterministic muted tint, so a monogram is stable for a given name. */
+/** Deterministic neutral tint, so a monogram is stable for a given name. */
 export function tintFor(name: string) {
-  const palette = [
-    "#E7E1D3",
-    "#E3E7DF",
-    "#E6E0DA",
-    "#DEE4E6",
-    "#E9E3D8",
-    "#E2E1E7",
-    "#E8E2DC",
-    "#DFE5DD",
-  ];
+  const palette = ["#F2F2F2", "#EDEDED", "#F5F5F5", "#EAEAEA"];
   let hash = 0;
   for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) % 9973;
   return palette[hash % palette.length];

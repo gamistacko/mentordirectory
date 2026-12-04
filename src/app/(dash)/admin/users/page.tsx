@@ -29,7 +29,7 @@ export default async function AdminUsersPage() {
         description="Account status and roles. Suspending an account signs the person out of protected pages on their next request."
       />
 
-      <div className="mt-6 overflow-x-auto rounded-[3px] border border-line bg-surface">
+      <div className="mt-6 overflow-x-auto rounded-xl border border-line bg-surface">
         <table className="w-full min-w-[820px] border-collapse text-left">
           <thead>
             <tr className="border-b border-line text-2xs uppercase tracking-[0.08em] text-ink-faint">
@@ -50,7 +50,7 @@ export default async function AdminUsersPage() {
                   {user.location ? <p className="font-mono text-[10px] text-ink-faint">{user.location}</p> : null}
                 </td>
                 <td className="px-3 py-3">
-                  <span className="rounded-[2px] border border-line px-1.5 py-0.5 text-2xs uppercase tracking-[0.08em] text-ink-soft">
+                  <span className="rounded-full border border-line px-1.5 py-0.5 text-2xs uppercase tracking-[0.08em] text-ink-soft">
                     {user.role}
                   </span>
                 </td>

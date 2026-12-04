@@ -5,24 +5,32 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#FAF8F2",
-        surface: "#FFFFFF",
+        paper: "#0A0A0A",
+        surface: "#111111",
         ink: {
-          DEFAULT: "#171614",
-          soft: "#57534A",
-          faint: "#8C8677",
+          DEFAULT: "#F5F5F5",
+          soft: "#A3A3A3",
+          faint: "#8A8A8A",
         },
-        line: "#E3DDCF",
+        line: "#262626",
         accent: {
-          DEFAULT: "#1E4A3C",
-          soft: "#2F6A55",
-          wash: "#EDF1EC",
+          DEFAULT: "#FFFFFF",
+          soft: "#E5E5E5",
+          wash: "#171717",
         },
-        gold: "#A98A55",
-        destructive: "#9B2C2C",
+        gold: "#F5F5F5",
+        destructive: "#FF6B6B",
       },
       fontFamily: {
-        serif: ["Georgia", "'Iowan Old Style'", "'Times New Roman'", "Times", "serif"],
+        serif: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "'Segoe UI'",
+          "Inter",
+          "Helvetica",
+          "Arial",
+          "sans-serif",
+        ],
         sans: [
           "-apple-system",
           "BlinkMacSystemFont",
@@ -44,7 +52,8 @@ const config: Config = {
         shell: "1200px",
       },
       boxShadow: {
-        card: "0 1px 0 rgba(23,22,20,0.02), 0 12px 28px -24px rgba(23,22,20,0.35)",
+        card: "0 1px 2px rgba(0,0,0,0.4)",
+        pop: "0 12px 32px rgba(0,0,0,0.65)",
       },
     },
   },

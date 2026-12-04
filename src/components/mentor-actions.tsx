@@ -84,7 +84,7 @@ export default function MentorActions({
 
   return (
     <>
-      <div className="rounded-[3px] border border-line bg-surface p-5">
+      <div className="rounded-xl border border-line bg-surface p-5">
         <p className="eyebrow">Mentorship</p>
         <p className="mt-2 text-[13px] leading-6 text-ink-soft">
           {mentor.profileType === "POTENTIAL"
@@ -110,13 +110,13 @@ export default function MentorActions({
       </div>
 
       {open ? (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/45 p-4 py-10 sm:items-center">
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 py-10 sm:items-center">
           <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="absolute inset-0" />
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="request-title"
-            className="relative w-full max-w-xl rounded-[3px] border border-line bg-paper shadow-[0_24px_60px_rgba(23,22,20,0.18)]"
+            className="relative w-full max-w-xl rounded-xl border border-line bg-paper shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
           >
             <div className="flex items-start justify-between border-b border-line px-6 py-5">
               <div>
@@ -221,7 +221,7 @@ export default function MentorActions({
                 </div>
 
                 {error ? (
-                  <p className="rounded-[3px] border border-destructive/30 bg-destructive/5 px-3 py-2 text-[12.5px] text-destructive">
+                  <p className="rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-[12.5px] text-destructive">
                     {error}
                   </p>
                 ) : null}

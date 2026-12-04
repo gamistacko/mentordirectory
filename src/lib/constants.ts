@@ -59,7 +59,7 @@ export const SORT_OPTIONS = [
   { value: "name", label: "Alphabetical" },
 ];
 
-export const PAGE_SIZE = 12;
+export const PAGE_SIZE = 24;
 
 export const INDUSTRY_OPTIONS = [
   "Technology",

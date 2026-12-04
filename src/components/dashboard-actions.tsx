@@ -23,7 +23,7 @@ export function RemoveSavedButton({ mentorId }: { mentorId: string }) {
       type="button"
       onClick={remove}
       disabled={busy}
-      className="absolute right-2 top-2 z-10 rounded-[2px] border border-line bg-surface px-2 py-1 text-[10px] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:border-ink/30 hover:text-ink"
+      className="absolute right-2 top-2 z-10 rounded-full border border-line bg-surface px-2 py-1 text-[10px] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:border-ink/30 hover:text-ink"
     >
       {busy ? "…" : "Remove"}
     </button>

@@ -1,4 +1,5 @@
 import { Prisma } from "@prisma/client";
+import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/db";
 import { PAGE_SIZE } from "@/lib/constants";
 
@@ -73,10 +74,37 @@ export function mentorWhere(params: MentorSearchParams): Prisma.MentorWhereInput
   return where;
 }
 
+/**
+ * Facets are derived in the database with DISTINCT unnest, so they stay cheap at
+ * directory scale instead of loading every published row into the app.
+ */
+const getFacets = unstable_cache(
+  async () => {
+    const [industries, expertise, roles] = await Promise.all([
+      prisma.$queryRaw<{ value: string }[]>`
+        SELECT DISTINCT unnest("industries") AS value
+        FROM "Mentor" WHERE "status"::text = 'PUBLISHED' ORDER BY value`,
+      prisma.$queryRaw<{ value: string }[]>`
+        SELECT DISTINCT unnest("expertise") AS value
+        FROM "Mentor" WHERE "status"::text = 'PUBLISHED' ORDER BY value`,
+      prisma.$queryRaw<{ value: string }[]>`
+        SELECT DISTINCT unnest("roles") AS value
+        FROM "Mentor" WHERE "status"::text = 'PUBLISHED' ORDER BY value`,
+    ]);
+    return {
+      industries: industries.map((row) => row.value),
+      expertise: expertise.map((row) => row.value),
+      roles: roles.map((row) => row.value),
+    };
+  },
+  ["mentor-facets"],
+  { revalidate: 300, tags: ["mentors"] },
+);
+
 export async function searchMentors(params: MentorSearchParams) {
   const where = mentorWhere(params);
   const page = Math.max(1, Number(params.page) || 1);
-  const [items, total, facetRows] = await prisma.$transaction([
+  const [items, total, facets] = await Promise.all([
     prisma.mentor.findMany({
       where,
       select: MENTOR_CARD_SELECT,
@@ -85,14 +113,8 @@ export async function searchMentors(params: MentorSearchParams) {
       take: PAGE_SIZE,
     }),
     prisma.mentor.count({ where }),
-    prisma.mentor.findMany({
-      where: { status: "PUBLISHED" },
-      select: { industries: true, expertise: true, roles: true },
-    }),
+    getFacets(),
   ]);
-
-  const collect = (key: "industries" | "expertise" | "roles") =>
-    [...new Set(facetRows.flatMap((row) => row[key]))].sort((a, b) => a.localeCompare(b));
 
   return {
     items,
@@ -100,11 +122,7 @@ export async function searchMentors(params: MentorSearchParams) {
     page,
     pageSize: PAGE_SIZE,
     pageCount: Math.max(1, Math.ceil(total / PAGE_SIZE)),
-    facets: {
-      industries: collect("industries"),
-      expertise: collect("expertise"),
-      roles: collect("roles"),
-    },
+    facets,
   };
 }
 

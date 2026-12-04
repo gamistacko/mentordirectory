@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    --paper: #faf8f2;
-    --ink: #171614;
-    --line: #e3ddcf;
-    --accent: #1f4a3d;
+    --paper: #0a0a0a;
+    --ink: #f5f5f5;
+    --line: #262626;
+    --accent: #ffffff;
   }
 
   html {
@@ -15,25 +15,27 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   body {
     background-color: var(--paper);
     color: var(--ink);
-    font-feature-settings: "kern" 1, "liga" 1;
+    font-feature-settings: "kern" 1, "liga" 1, "cv11" 1;
   }
 
   ::selection {
-    background: #1f4a3d;
-    color: #faf8f2;
+    background: #f5f5f5;
+    color: #0a0a0a;
   }
 
   h1,
   h2,
-  h3 {
-    font-family: Georgia, "Iowan Old Style", "Times New Roman", Times, serif;
-    font-weight: 400;
-    letter-spacing: -0.018em;
+  h3,
+  h4 {
+    font-family: inherit;
+    font-weight: 600;
+    letter-spacing: -0.03em;
   }
 
   input,
@@ -44,46 +46,46 @@
   }
 
   :focus-visible {
-    outline: 2px solid #1f4a3d;
+    outline: 2px solid #f5f5f5;
     outline-offset: 2px;
   }
 }
 
 @layer components {
   .eyebrow {
-    @apply text-2xs font-semibold uppercase tracking-label text-ink-faint;
+    @apply text-2xs font-medium uppercase tracking-label text-ink-faint;
   }
 
   .field {
-    @apply w-full rounded-[3px] border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint/70 outline-none transition-colors focus:border-ink/40;
+    @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint outline-none transition-colors focus:border-ink/40;
   }
 
   .label {
-    @apply mb-1.5 block text-2xs font-semibold uppercase tracking-label text-ink-soft;
+    @apply mb-1.5 block text-2xs font-medium uppercase tracking-[0.1em] text-ink-faint;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-[3px] text-[13px] font-medium transition-colors disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex h-9 items-center justify-center gap-2 rounded-full px-4 text-[13px] font-medium tracking-[-0.01em] transition-colors disabled:pointer-events-none disabled:opacity-50;
   }
 
   .btn-solid {
-    @apply btn bg-ink px-5 py-2.5 text-paper hover:bg-accent;
+    @apply btn bg-ink text-paper hover:bg-accent-soft;
   }
 
   .btn-accent {
-    @apply btn bg-accent px-5 py-2.5 text-white hover:bg-[#173a30];
+    @apply btn bg-ink text-paper hover:bg-accent-soft;
   }
 
   .btn-outline {
-    @apply btn border border-ink/20 px-5 py-2.5 text-ink hover:border-ink/50 hover:bg-surface;
+    @apply btn border border-line bg-surface text-ink hover:border-ink/20 hover:bg-accent-wash;
   }
 
   .btn-quiet {
-    @apply btn px-3 py-2 text-ink-soft hover:text-ink;
+    @apply inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[13px] text-ink-soft transition-colors hover:text-ink;
   }
 
   .card {
-    @apply rounded-[3px] border border-line bg-surface;
+    @apply rounded-xl border border-line bg-surface;
   }
 
   .link-quiet {

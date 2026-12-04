@@ -33,7 +33,7 @@ export default async function SavedMentorsPage() {
       />
 
       {saved.length === 0 ? (
-        <div className="mt-8 rounded-[3px] border border-dashed border-line bg-surface/60 px-6 py-14 text-center">
+        <div className="mt-8 rounded-xl border border-dashed border-line bg-surface/60 px-6 py-14 text-center">
           <p className="font-serif text-2xl text-ink">Nothing saved yet</p>
           <p className="mx-auto mt-3 max-w-sm text-[13.5px] leading-6 text-ink-soft">
             Browse the directory and save anyone whose experience you would like to come back to.

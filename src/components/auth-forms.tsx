@@ -67,7 +67,7 @@ export function SignInForm({ next }: { next?: string }) {
         />
       </div>
       {error ? (
-        <p className="rounded-[3px] border border-destructive/30 bg-destructive/5 px-3 py-2 text-[12.5px] text-destructive">
+        <p className="rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-[12.5px] text-destructive">
           {error}
         </p>
       ) : null}
@@ -157,7 +157,7 @@ export function SignUpForm({ next }: { next?: string }) {
 
       <fieldset>
         <legend className="label">I am here to</legend>
-        <div className="grid grid-cols-2 overflow-hidden rounded-[3px] border border-line">
+        <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-line">
           {[
             { value: "SEEKER" as const, label: "Find a mentor" },
             { value: "MENTOR" as const, label: "Be discoverable" },
@@ -169,7 +169,7 @@ export function SignUpForm({ next }: { next?: string }) {
               className={
                 intent === option.value
                   ? "border-r border-line bg-ink py-2.5 text-[12px] font-medium text-paper last:border-r-0"
-                  : "border-r border-line bg-surface py-2.5 text-[12px] text-ink-soft last:border-r-0 hover:bg-paper"
+                  : "border-r border-line bg-surface py-2.5 text-[12px] text-ink-soft last:border-r-0 hover:bg-accent-wash"
               }
             >
               {option.label}
@@ -179,7 +179,7 @@ export function SignUpForm({ next }: { next?: string }) {
       </fieldset>
 
       {error ? (
-        <p className="rounded-[3px] border border-destructive/30 bg-destructive/5 px-3 py-2 text-[12.5px] text-destructive">
+        <p className="rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-[12.5px] text-destructive">
           {error}
         </p>
       ) : null}

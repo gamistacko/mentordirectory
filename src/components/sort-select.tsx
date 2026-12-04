@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { SORT_OPTIONS } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 export default function SortSelect() {
   const router = useRouter();
@@ -17,20 +18,25 @@ export default function SortSelect() {
   }
 
   return (
-    <label className="flex items-center gap-2 text-[12px] text-ink-soft">
-      <span className="uppercase tracking-[0.08em] text-ink-faint">Sort</span>
-      <select
-        value={value}
-        onChange={(event) => change(event.target.value)}
-        aria-label="Sort mentors"
-        className="cursor-pointer border-0 bg-transparent py-1 pr-1 text-[13px] text-ink outline-none"
-      >
-        {SORT_OPTIONS.map((option) => (
-          <option key={option.value} value={option.value}>
+    <div className="flex min-w-0 flex-wrap gap-1" role="tablist" aria-label="Sort mentors">
+      {SORT_OPTIONS.map((option) => {
+        const active = value === option.value;
+        return (
+          <button
+            key={option.value}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => change(option.value)}
+            className={cn(
+              "inline-flex h-9 shrink-0 items-center rounded-full px-3.5 text-sm font-medium transition-colors",
+              active ? "bg-accent-wash text-ink" : "text-ink-soft hover:text-ink",
+            )}
+          >
             {option.label}
-          </option>
-        ))}
-      </select>
-    </label>
+          </button>
+        );
+      })}
+    </div>
   );
 }

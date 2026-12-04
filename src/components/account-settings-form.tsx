@@ -137,7 +137,7 @@ export default function AccountSettingsForm({ initial }: Props) {
             {form.interests.map((interest) => (
               <span
                 key={interest}
-                className="inline-flex items-center gap-1 rounded-[2px] border border-line bg-surface px-2 py-1 text-[12px] text-ink-soft"
+                className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-1 text-[12px] text-ink-soft"
               >
                 {interest}
                 <button
@@ -184,8 +184,8 @@ export default function AccountSettingsForm({ initial }: Props) {
                   }
                   className={
                     active
-                      ? "rounded-[2px] border border-ink bg-ink px-2.5 py-1 text-[12px] text-paper"
-                      : "rounded-[2px] border border-line bg-surface px-2.5 py-1 text-[12px] text-ink-soft hover:border-ink/30"
+                      ? "rounded-full border border-ink bg-ink px-2.5 py-1 text-[12px] text-paper"
+                      : "rounded-full border border-line bg-surface px-2.5 py-1 text-[12px] text-ink-soft hover:border-ink/30"
                   }
                 >
                   {industry}
@@ -232,12 +232,12 @@ export default function AccountSettingsForm({ initial }: Props) {
       </section>
 
       {error ? (
-        <p className="rounded-[3px] border border-destructive/30 bg-destructive/5 px-3 py-2 text-[12.5px] text-destructive">
+        <p className="rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-[12.5px] text-destructive">
           {error}
         </p>
       ) : null}
       {status === "saved" ? (
-        <p className="rounded-[3px] border border-accent/30 bg-accent/[0.05] px-3 py-2 text-[12.5px] text-accent">
+        <p className="rounded-xl border border-accent/30 bg-accent/[0.05] px-3 py-2 text-[12.5px] text-accent">
           Your account has been updated.
         </p>
       ) : null}

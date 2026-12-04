@@ -83,7 +83,7 @@ export function MentorFilters({ facets }: { facets: Facets }) {
 
       <div>
         <p className="label">Mentor type</p>
-        <div className="grid grid-cols-3 overflow-hidden rounded-[3px] border border-line">
+        <div className="grid grid-cols-3 overflow-hidden rounded-xl border border-line">
           {[
             { value: "", label: "All" },
             { value: "OPEN", label: "Open" },
@@ -97,7 +97,7 @@ export function MentorFilters({ facets }: { facets: Facets }) {
                 "border-r border-line py-2 text-[11px] font-medium uppercase tracking-[0.06em] transition-colors last:border-r-0",
                 current("type") === option.value
                   ? "bg-ink text-paper"
-                  : "bg-surface text-ink-soft hover:bg-paper",
+                  : "bg-surface text-ink-soft hover:bg-accent-wash",
               )}
             >
               {option.label}
@@ -194,7 +194,7 @@ export function MentorFilters({ facets }: { facets: Facets }) {
             type="checkbox"
             checked={current("open") === "1"}
             onChange={(event) => apply({ open: event.target.checked ? "1" : "" })}
-            className="h-3.5 w-3.5 rounded-[2px] border-line accent-[#1F4A3D]"
+            className="h-3.5 w-3.5 rounded-full border-line accent-[#0A0A0A]"
           />
           Currently accepting requests
         </label>
@@ -203,7 +203,7 @@ export function MentorFilters({ facets }: { facets: Facets }) {
             type="checkbox"
             checked={current("verified") === "1"}
             onChange={(event) => apply({ verified: event.target.checked ? "1" : "" })}
-            className="h-3.5 w-3.5 rounded-[2px] border-line accent-[#1F4A3D]"
+            className="h-3.5 w-3.5 rounded-full border-line accent-[#0A0A0A]"
           />
           Verified profiles only
         </label>
@@ -230,7 +230,7 @@ export function MobileFilters({ facets }: { facets: Facets }) {
             type="button"
             aria-label="Close filters"
             onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-ink/40"
+            className="absolute inset-0 bg-black/70"
           />
           <div className="absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-paper">
             <div className="flex items-center justify-between border-b border-line px-5 py-4">

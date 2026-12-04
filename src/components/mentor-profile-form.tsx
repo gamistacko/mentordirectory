@@ -299,7 +299,7 @@ export default function MentorProfileForm({
                   }
                 }}
                 className={cn(
-                  "flex w-full items-baseline gap-2.5 rounded-[2px] px-2 py-2 text-left transition-colors",
+                  "flex w-full items-baseline gap-2.5 rounded-full px-2 py-2 text-left transition-colors",
                   index === step ? "bg-surface text-ink" : "text-ink-soft hover:bg-surface/70 hover:text-ink",
                 )}
               >
@@ -435,7 +435,7 @@ export default function MentorProfileForm({
                       type="button"
                       onClick={() => toggleInList("industries", industry)}
                       className={cn(
-                        "rounded-[2px] border px-2.5 py-1 text-[12px] transition-colors",
+                        "rounded-full border px-2.5 py-1 text-[12px] transition-colors",
                         form.industries.includes(industry)
                           ? "border-ink bg-ink text-paper"
                           : "border-line bg-surface text-ink-soft hover:border-ink/30",
@@ -455,7 +455,7 @@ export default function MentorProfileForm({
                       type="button"
                       onClick={() => toggleInList("roles", role)}
                       className={cn(
-                        "rounded-[2px] border px-2.5 py-1 text-[12px] transition-colors",
+                        "rounded-full border px-2.5 py-1 text-[12px] transition-colors",
                         form.roles.includes(role)
                           ? "border-ink bg-ink text-paper"
                           : "border-line bg-surface text-ink-soft hover:border-ink/30",
@@ -570,7 +570,7 @@ export default function MentorProfileForm({
                             next[index] = { ...row, current: e.target.checked };
                             set("experiences", next);
                           }}
-                          className="h-3.5 w-3.5 accent-[#1F4A3D]"
+                          className="h-3.5 w-3.5 accent-[#0A0A0A]"
                         />
                         Current role
                       </label>
@@ -731,7 +731,7 @@ export default function MentorProfileForm({
                       type="button"
                       onClick={() => set("profileType", option.value)}
                       className={cn(
-                        "rounded-[3px] border p-4 text-left transition-colors",
+                        "rounded-xl border p-4 text-left transition-colors",
                         form.profileType === option.value
                           ? "border-ink bg-surface"
                           : "border-line bg-surface/50 hover:border-ink/25",
@@ -789,7 +789,7 @@ export default function MentorProfileForm({
                       type="button"
                       onClick={() => toggleInList("format", option.value)}
                       className={cn(
-                        "rounded-[2px] border px-3 py-1.5 text-[12px] transition-colors",
+                        "rounded-full border px-3 py-1.5 text-[12px] transition-colors",
                         form.format.includes(option.value)
                           ? "border-ink bg-ink text-paper"
                           : "border-line bg-surface text-ink-soft hover:border-ink/30",
@@ -806,7 +806,7 @@ export default function MentorProfileForm({
                   type="checkbox"
                   checked={form.acceptingRequests}
                   onChange={(e) => set("acceptingRequests", e.target.checked)}
-                  className="h-3.5 w-3.5 accent-[#1F4A3D]"
+                  className="h-3.5 w-3.5 accent-[#0A0A0A]"
                 />
                 I am currently accepting mentorship requests
               </label>
@@ -844,7 +844,7 @@ export default function MentorProfileForm({
 
           {step === 6 ? (
             <div className="space-y-5">
-              <div className="rounded-[3px] border border-line bg-surface p-5">
+              <div className="rounded-xl border border-line bg-surface p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="font-serif text-[20px] text-ink">{form.name || "Your name"}</p>
@@ -853,14 +853,14 @@ export default function MentorProfileForm({
                       {[form.company, form.location].filter(Boolean).join(" · ") || "Company · Location"}
                     </p>
                   </div>
-                  <span className="rounded-[2px] border border-line px-2 py-0.5 text-2xs uppercase tracking-[0.08em] text-ink-soft">
+                  <span className="rounded-full border border-line px-2 py-0.5 text-2xs uppercase tracking-[0.08em] text-ink-soft">
                     {form.profileType === "POTENTIAL" ? "Potential mentor" : "Open mentor"}
                   </span>
                 </div>
                 <p className="mt-4 line-clamp-4 text-[13px] leading-6 text-ink-soft">{form.bio || "Your biography"}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {form.expertise.slice(0, 4).map((tag) => (
-                    <span key={tag} className="rounded-[2px] border border-line px-1.5 py-0.5 text-2xs text-ink-soft">
+                    <span key={tag} className="rounded-full border border-line px-1.5 py-0.5 text-2xs text-ink-soft">
                       {tag}
                     </span>
                   ))}
@@ -872,7 +872,7 @@ export default function MentorProfileForm({
                 <div className="grid gap-2">
                   <label
                     className={cn(
-                      "flex cursor-pointer items-start gap-3 rounded-[3px] border p-4",
+                      "flex cursor-pointer items-start gap-3 rounded-xl border p-4",
                       form.intent === "review" ? "border-ink bg-surface" : "border-line bg-surface/50",
                     )}
                   >
@@ -881,7 +881,7 @@ export default function MentorProfileForm({
                       name="intent"
                       checked={form.intent === "review"}
                       onChange={() => set("intent", "review")}
-                      className="mt-0.5 accent-[#1F4A3D]"
+                      className="mt-0.5 accent-[#0A0A0A]"
                     />
                     <span>
                       <span className="block text-[13.5px] text-ink">Submit for review</span>
@@ -893,7 +893,7 @@ export default function MentorProfileForm({
                   </label>
                   <label
                     className={cn(
-                      "flex cursor-pointer items-start gap-3 rounded-[3px] border p-4",
+                      "flex cursor-pointer items-start gap-3 rounded-xl border p-4",
                       form.intent === "draft" ? "border-ink bg-surface" : "border-line bg-surface/50",
                     )}
                   >
@@ -902,7 +902,7 @@ export default function MentorProfileForm({
                       name="intent"
                       checked={form.intent === "draft"}
                       onChange={() => set("intent", "draft")}
-                      className="mt-0.5 accent-[#1F4A3D]"
+                      className="mt-0.5 accent-[#0A0A0A]"
                     />
                     <span>
                       <span className="block text-[13.5px] text-ink">Save as draft</span>
@@ -914,12 +914,12 @@ export default function MentorProfileForm({
                 </div>
               </div>
 
-              <label className="flex items-start gap-2.5 rounded-[3px] border border-line bg-surface p-4 text-[12.5px] leading-5 text-ink-soft">
+              <label className="flex items-start gap-2.5 rounded-xl border border-line bg-surface p-4 text-[12.5px] leading-5 text-ink-soft">
                 <input
                   type="checkbox"
                   checked={form.consent}
                   onChange={(e) => set("consent", e.target.checked)}
-                  className="mt-0.5 h-3.5 w-3.5 accent-[#1F4A3D]"
+                  className="mt-0.5 h-3.5 w-3.5 accent-[#0A0A0A]"
                 />
                 I confirm that this information is accurate, that it is about me, and that I consent to
                 it being published in the public directory.
@@ -929,12 +929,12 @@ export default function MentorProfileForm({
         </div>
 
         {error ? (
-          <p className="mt-5 rounded-[3px] border border-destructive/30 bg-destructive/5 px-3 py-2 text-[12.5px] text-destructive">
+          <p className="mt-5 rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-[12.5px] text-destructive">
             {error}
           </p>
         ) : null}
         {saved ? (
-          <p className="mt-5 rounded-[3px] border border-accent/30 bg-accent/[0.05] px-3 py-2 text-[12.5px] text-accent">
+          <p className="mt-5 rounded-xl border border-accent/30 bg-accent/[0.05] px-3 py-2 text-[12.5px] text-accent">
             Changes saved. Your profile has been updated.
           </p>
         ) : null}
@@ -991,12 +991,12 @@ function TagField({
   return (
     <div>
       <p className="label">{label}</p>
-      <div className="rounded-[3px] border border-line bg-surface p-2">
+      <div className="rounded-xl border border-line bg-surface p-2">
         <div className="flex flex-wrap gap-1.5">
           {value.map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center gap-1 rounded-[2px] border border-line bg-paper px-2 py-1 text-[12px] text-ink-soft"
+              className="inline-flex items-center gap-1 rounded-full border border-line bg-paper px-2 py-1 text-[12px] text-ink-soft"
             >
               {tag}
               <button
@@ -1035,7 +1035,7 @@ function TagField({
                 key={item}
                 type="button"
                 onClick={() => add(item)}
-                className="rounded-[2px] border border-dashed border-line px-2 py-0.5 text-[11px] text-ink-faint transition-colors hover:border-ink/30 hover:text-ink"
+                className="rounded-full border border-dashed border-line px-2 py-0.5 text-[11px] text-ink-faint transition-colors hover:border-ink/30 hover:text-ink"
               >
                 + {item}
               </button>
@@ -1070,12 +1070,12 @@ function Repeater<T>({
       </div>
       <div className="mt-2 space-y-3">
         {rows.length === 0 ? (
-          <p className="rounded-[3px] border border-dashed border-line px-3 py-4 text-center text-[12px] text-ink-faint">
+          <p className="rounded-xl border border-dashed border-line px-3 py-4 text-center text-[12px] text-ink-faint">
             Nothing added yet.
           </p>
         ) : null}
         {rows.map((row, index) => (
-          <div key={index} className="space-y-2.5 rounded-[3px] border border-line bg-surface p-3.5">
+          <div key={index} className="space-y-2.5 rounded-xl border border-line bg-surface p-3.5">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[10px] text-ink-faint">
                 {String(index + 1).padStart(2, "0")}

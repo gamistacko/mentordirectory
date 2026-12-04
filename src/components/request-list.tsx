@@ -28,7 +28,7 @@ export default function RequestList({
 }) {
   if (requests.length === 0) {
     return (
-      <div className="rounded-[3px] border border-dashed border-line bg-surface/60 px-6 py-12 text-center">
+      <div className="rounded-xl border border-dashed border-line bg-surface/60 px-6 py-12 text-center">
         <p className="text-[13.5px] leading-6 text-ink-soft">{emptyMessage}</p>
       </div>
     );
@@ -40,7 +40,7 @@ export default function RequestList({
         const person = perspective === "mentor" ? request.requester : request.mentor;
         const name = person?.name || "Unknown";
         return (
-          <li key={request.id} className="rounded-[3px] border border-line bg-surface">
+          <li key={request.id} className="rounded-xl border border-line bg-surface">
             <div className="flex flex-wrap items-start justify-between gap-3 p-4">
               <div className="flex items-start gap-3">
                 <Avatar name={name} size={40} />

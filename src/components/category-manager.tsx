@@ -47,7 +47,7 @@ export default function CategoryManager({ categories }: { categories: Category[]
 
   return (
     <div className="space-y-6">
-      <form onSubmit={create} className="rounded-[3px] border border-line bg-surface p-4">
+      <form onSubmit={create} className="rounded-xl border border-line bg-surface p-4">
         <p className="eyebrow">Create a category</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_80px]">
           <input
@@ -83,7 +83,7 @@ export default function CategoryManager({ categories }: { categories: Category[]
         {error ? <p className="mt-2 text-[12px] text-destructive">{error}</p> : null}
       </form>
 
-      <div className="overflow-x-auto rounded-[3px] border border-line bg-surface">
+      <div className="overflow-x-auto rounded-xl border border-line bg-surface">
         <table className="w-full min-w-[760px] border-collapse text-left">
           <thead>
             <tr className="border-b border-line text-2xs uppercase tracking-[0.08em] text-ink-faint">
@@ -139,14 +139,14 @@ export default function CategoryManager({ categories }: { categories: Category[]
                           if (ok) setEditing(null);
                         }}
                         disabled={busy}
-                        className="rounded-[2px] bg-ink px-2.5 py-1 text-[11px] text-paper"
+                        className="rounded-full bg-ink px-2.5 py-1 text-[11px] text-paper"
                       >
                         Save
                       </button>
                       <button
                         type="button"
                         onClick={() => setEditing(null)}
-                        className="rounded-[2px] border border-line px-2.5 py-1 text-[11px] text-ink-soft"
+                        className="rounded-full border border-line px-2.5 py-1 text-[11px] text-ink-soft"
                       >
                         Cancel
                       </button>
@@ -163,7 +163,7 @@ export default function CategoryManager({ categories }: { categories: Category[]
                             icon: category.icon,
                           });
                         }}
-                        className="rounded-[2px] border border-line px-2.5 py-1 text-[11px] text-ink-soft hover:border-ink/30 hover:text-ink"
+                        className="rounded-full border border-line px-2.5 py-1 text-[11px] text-ink-soft hover:border-ink/30 hover:text-ink"
                       >
                         Edit
                       </button>
@@ -178,7 +178,7 @@ export default function CategoryManager({ categories }: { categories: Category[]
                           })
                         }
                         disabled={busy}
-                        className="rounded-[2px] border border-line px-2.5 py-1 text-[11px] text-ink-soft hover:border-ink/30 hover:text-ink"
+                        className="rounded-full border border-line px-2.5 py-1 text-[11px] text-ink-soft hover:border-ink/30 hover:text-ink"
                       >
                         {category.active ? "Hide" : "Show"}
                       </button>
@@ -189,7 +189,7 @@ export default function CategoryManager({ categories }: { categories: Category[]
                           post({ type: "category", action: "delete", id: category.id });
                         }}
                         disabled={busy}
-                        className="rounded-[2px] border border-destructive/30 px-2.5 py-1 text-[11px] text-destructive hover:bg-destructive/5"
+                        className="rounded-full border border-destructive/30 px-2.5 py-1 text-[11px] text-destructive hover:bg-destructive/5"
                       >
                         Delete
                       </button>

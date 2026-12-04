@@ -73,8 +73,11 @@ model Mentor {
   reports      Report[]
 
   @@index([status, profileType])
+  @@index([status, createdAt])
   @@index([featured])
   @@index([yearsExperience])
+  @@index([lastActiveAt])
+  @@index([name])
   @@index([createdAt])
 }
 

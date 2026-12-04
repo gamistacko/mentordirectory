@@ -13,7 +13,7 @@ export default function Loading() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {Array.from({ length: 6 }).map((_, index) => (
-            <div key={index} className="h-64 animate-pulse rounded-[3px] border border-line bg-surface/70" />
+            <div key={index} className="h-64 animate-pulse rounded-xl border border-line bg-surface/70" />
           ))}
         </div>
       </div>

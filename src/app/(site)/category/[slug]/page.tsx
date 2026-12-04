@@ -74,7 +74,7 @@ export default async function CategoryPage({ params }: { params: { slug: string 
       </div>
 
       {mentors.length === 0 ? (
-        <div className="mt-10 rounded-[3px] border border-dashed border-line bg-surface/60 px-6 py-14 text-center">
+        <div className="mt-10 rounded-xl border border-dashed border-line bg-surface/60 px-6 py-14 text-center">
           <p className="font-serif text-2xl text-ink">No profiles in this field yet</p>
           <p className="mx-auto mt-3 max-w-sm text-[13.5px] leading-6 text-ink-soft">
             Know someone whose experience belongs here? Suggest them and we will review the profile by
@@ -99,7 +99,7 @@ export default async function CategoryPage({ params }: { params: { slug: string 
             <Link
               key={item.id}
               href={`/category/${item.slug}`}
-              className="rounded-[2px] border border-line bg-surface px-3 py-1.5 text-[12px] text-ink-soft transition-colors hover:border-ink/30 hover:text-ink"
+              className="rounded-full border border-line bg-surface px-3 py-1.5 text-[12px] text-ink-soft transition-colors hover:border-ink/30 hover:text-ink"
             >
               {item.name}
             </Link>

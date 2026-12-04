@@ -39,13 +39,13 @@ export default function ReportDialog({ mentorId, signedIn }: { mentorId: string;
       </button>
 
       {open ? (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/45 p-4 py-10 sm:items-center">
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 py-10 sm:items-center">
           <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="absolute inset-0" />
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="report-title"
-            className="relative w-full max-w-md rounded-[3px] border border-line bg-paper p-6 shadow-[0_24px_60px_rgba(23,22,20,0.18)]"
+            className="relative w-full max-w-md rounded-xl border border-line bg-paper p-6 shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
           >
             <div className="flex items-start justify-between">
               <h2 id="report-title" className="font-serif text-xl text-ink">

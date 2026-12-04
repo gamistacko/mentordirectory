@@ -68,7 +68,7 @@ export default async function DashboardOverview() {
           <Link
             key={stat.label}
             href={stat.href}
-            className="rounded-[3px] border border-line bg-surface p-4 transition-colors hover:border-ink/25"
+            className="rounded-xl border border-line bg-surface p-4 transition-colors hover:border-ink/25"
           >
             <p className="text-2xs uppercase tracking-[0.08em] text-ink-faint">{stat.label}</p>
             <p className="mt-2 font-serif text-[30px] leading-none text-ink">{stat.value}</p>
@@ -77,7 +77,7 @@ export default async function DashboardOverview() {
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-[1.35fr_1fr]">
-        <div className="rounded-[3px] border border-line bg-surface p-5">
+        <div className="rounded-xl border border-line bg-surface p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="eyebrow">Profile completion</p>
@@ -120,7 +120,7 @@ export default async function DashboardOverview() {
           </Link>
         </div>
 
-        <div className="rounded-[3px] border border-ink bg-ink p-5 text-paper">
+        <div className="rounded-xl border border-ink bg-ink p-5 text-paper">
           <p className="text-2xs uppercase tracking-[0.1em] text-paper/40">
             {mentorProfile ? "Your mentor profile" : "Share your experience"}
           </p>

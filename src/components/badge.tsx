@@ -12,14 +12,14 @@ export function Badge({
 }) {
   const tones = {
     neutral: "border-line text-ink-soft",
-    accent: "border-accent/30 text-accent bg-accent/[0.04]",
-    gold: "border-[#C9A44C]/40 text-[#8A6C2F] bg-[#C9A44C]/[0.06]",
+    accent: "border-ink/15 bg-ink/[0.04] text-ink",
+    gold: "border-ink/15 bg-ink/[0.04] text-ink",
     muted: "border-transparent text-ink-faint",
   };
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-[2px] border px-1.5 py-0.5 text-2xs font-medium uppercase tracking-[0.08em]",
+        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-2xs font-medium uppercase tracking-[0.08em]",
         tones[tone],
         className,
       )}
@@ -29,23 +29,20 @@ export function Badge({
   );
 }
 
-export function VerifiedMark({ className }: { className?: string }) {
+export function VerifiedMark({
+  className,
+  compact = false,
+}: {
+  className?: string;
+  compact?: boolean;
+}) {
   return (
-    <span
-      title="Verified profile"
-      className={cn("inline-flex items-center gap-1 text-[#8A6C2F]", className)}
-    >
+    <span title="Verified profile" className={cn("inline-flex items-center gap-1 text-ink", className)}>
       <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden fill="none">
-        <path
-          d="M8 1.5 9.6 3l2.1-.3.6 2 1.9 1-.8 2 .8 2-1.9 1-.6 2-2.1-.3L8 14.5 6.4 13l-2.1.3-.6-2-1.9-1 .8-2-.8-2 1.9-1 .6-2 2.1.3L8 1.5Z"
-          fill="currentColor"
-          fillOpacity="0.16"
-          stroke="currentColor"
-          strokeWidth="1"
-        />
-        <path d="m5.6 8.1 1.6 1.6 3.2-3.4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+        <circle cx="8" cy="8" r="7" fill="currentColor" />
+        <path d="m4.9 8.1 2 2 4.1-4.3" stroke="#0A0A0A" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="text-2xs uppercase tracking-[0.08em]">Verified</span>
+      {compact ? null : <span className="text-2xs uppercase tracking-[0.08em]">Verified</span>}
     </span>
   );
 }
@@ -64,7 +61,7 @@ export function AvailabilityLine({
   if (variant === "type" && profileType === "POTENTIAL") {
     return (
       <span className="inline-flex items-center gap-1.5 text-2xs uppercase tracking-[0.08em] text-ink-faint">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#C9A44C]" />
+        <span className="h-1.5 w-1.5 rounded-full bg-ink-faint" />
         {PROFILE_TYPE_LABELS.POTENTIAL}
       </span>
     );
@@ -72,36 +69,39 @@ export function AvailabilityLine({
   const open = acceptingRequests && availability !== "UNAVAILABLE";
   return (
     <span className="inline-flex items-center gap-1.5 text-2xs uppercase tracking-[0.08em] text-ink-faint">
-      <span className={cn("h-1.5 w-1.5 rounded-full", open ? "bg-accent" : "bg-ink-faint/60")} />
+      <span className={cn("h-1.5 w-1.5 rounded-full", open ? "bg-ink" : "bg-ink-faint/60")} />
       {open ? AVAILABILITY_LABELS[availability] || "Open to requests" : AVAILABILITY_LABELS.UNAVAILABLE}
     </span>
   );
 }
 
 export function StatusPill({ status }: { status: string }) {
+  const accent = "border-ink/15 bg-ink/[0.04] text-ink";
+  const neutral = "border-line text-ink-soft";
+  const faint = "border-line text-ink-faint";
   const map: Record<string, string> = {
-    PENDING: "border-[#C9A44C]/40 text-[#8A6C2F] bg-[#C9A44C]/[0.06]",
-    ACCEPTED: "border-accent/30 text-accent bg-accent/[0.05]",
-    DECLINED: "border-line text-ink-faint",
-    WITHDRAWN: "border-line text-ink-faint",
-    PUBLISHED: "border-accent/30 text-accent bg-accent/[0.05]",
-    HIDDEN: "border-line text-ink-faint",
+    PENDING: accent,
+    ACCEPTED: accent,
+    DECLINED: faint,
+    WITHDRAWN: faint,
+    PUBLISHED: accent,
+    HIDDEN: faint,
     SUSPENDED: "border-destructive/30 text-destructive",
-    DRAFT: "border-line text-ink-soft",
-    NEW: "border-[#C9A44C]/40 text-[#8A6C2F] bg-[#C9A44C]/[0.06]",
-    REVIEWED: "border-line text-ink-soft",
-    APPROVED: "border-accent/30 text-accent bg-accent/[0.05]",
-    REJECTED: "border-line text-ink-faint",
-    OPEN: "border-[#C9A44C]/40 text-[#8A6C2F] bg-[#C9A44C]/[0.06]",
-    RESOLVED: "border-accent/30 text-accent bg-accent/[0.05]",
-    DISMISSED: "border-line text-ink-faint",
+    DRAFT: neutral,
+    NEW: accent,
+    REVIEWED: neutral,
+    APPROVED: accent,
+    REJECTED: faint,
+    OPEN: accent,
+    RESOLVED: accent,
+    DISMISSED: faint,
   };
   const label = status.charAt(0) + status.slice(1).toLowerCase();
   return (
     <span
       className={cn(
-        "inline-flex rounded-[2px] border px-1.5 py-0.5 text-2xs font-medium uppercase tracking-[0.08em]",
-        map[status] || "border-line text-ink-soft",
+        "inline-flex rounded-full border px-2 py-0.5 text-2xs font-medium uppercase tracking-[0.08em]",
+        map[status] || neutral,
       )}
     >
       {label}

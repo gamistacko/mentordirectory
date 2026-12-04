@@ -103,7 +103,7 @@ export default function MentorProfileBody({ mentor }: { mentor: MentorProfile })
             {mentor.helpTopics.map((topic) => (
               <li
                 key={topic}
-                className="flex items-start gap-2.5 rounded-[2px] border border-line bg-surface px-3.5 py-3 text-[13px] leading-5 text-ink-soft"
+                className="flex items-start gap-2.5 rounded-lg border border-line bg-surface px-3.5 py-3 text-[13px] leading-5 text-ink-soft"
               >
                 <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
                 {topic}

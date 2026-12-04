@@ -64,7 +64,7 @@ export default async function AdminOverview() {
           <Link
             key={stat.label}
             href={stat.href}
-            className="rounded-[3px] border border-line bg-surface p-4 transition-colors hover:border-ink/25"
+            className="rounded-xl border border-line bg-surface p-4 transition-colors hover:border-ink/25"
           >
             <p className="text-2xs uppercase tracking-[0.08em] text-ink-faint">{stat.label}</p>
             <p className="mt-2 font-serif text-[30px] leading-none text-ink">{stat.value}</p>
@@ -73,19 +73,19 @@ export default async function AdminOverview() {
       </div>
 
       <div className="mt-4 flex flex-wrap gap-3 text-[12px] text-ink-soft">
-        <span className="rounded-[2px] border border-line bg-surface px-2.5 py-1">
+        <span className="rounded-full border border-line bg-surface px-2.5 py-1">
           {newSuggestions} new suggestions
         </span>
-        <span className="rounded-[2px] border border-line bg-surface px-2.5 py-1">
+        <span className="rounded-full border border-line bg-surface px-2.5 py-1">
           {openReports} open reports
         </span>
-        <span className="rounded-[2px] border border-line bg-surface px-2.5 py-1">
+        <span className="rounded-full border border-line bg-surface px-2.5 py-1">
           {mentors - published - pending} hidden, draft, or suspended
         </span>
       </div>
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
-        <section className="rounded-[3px] border border-line bg-surface">
+        <section className="rounded-xl border border-line bg-surface">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <h2 className="font-serif text-[17px] text-ink">Awaiting review</h2>
             <Link href="/admin/mentors?status=PENDING" className="text-[11px] text-ink-soft hover:text-ink">
@@ -122,7 +122,7 @@ export default async function AdminOverview() {
           )}
         </section>
 
-        <section className="rounded-[3px] border border-line bg-surface">
+        <section className="rounded-xl border border-line bg-surface">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <h2 className="font-serif text-[17px] text-ink">Open reports</h2>
             <Link href="/admin/reports" className="text-[11px] text-ink-soft hover:text-ink">
@@ -152,8 +152,8 @@ export default async function AdminOverview() {
       </div>
 
       <p className="mt-8 border-t border-line pt-4 text-[11px] leading-5 text-ink-faint">
-        Seed data in this environment is fictional and exists only to demonstrate the workflow. Replace
-        it with real profiles before launch.
+        No mentor profiles are seeded. Import real, reviewed profiles with{" "}
+        <span className="font-mono">npm run db:import</span>.
       </p>
     </>
   );

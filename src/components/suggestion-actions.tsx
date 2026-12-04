@@ -41,7 +41,7 @@ export default function SuggestionActions({ id, status }: { id: string; status: 
           type="button"
           onClick={() => run("approve", true)}
           disabled={Boolean(busy) || status === "APPROVED"}
-          className="rounded-[2px] bg-ink px-2.5 py-1 text-[11px] text-paper transition-colors hover:bg-accent disabled:opacity-40"
+          className="rounded-full bg-ink px-2.5 py-1 text-[11px] text-paper transition-colors hover:bg-accent disabled:opacity-40"
         >
           {busy === "approve" ? "…" : "Approve & create draft"}
         </button>
@@ -49,7 +49,7 @@ export default function SuggestionActions({ id, status }: { id: string; status: 
           type="button"
           onClick={() => run("approve")}
           disabled={Boolean(busy) || status === "APPROVED"}
-          className="rounded-[2px] border border-line bg-surface px-2.5 py-1 text-[11px] text-ink-soft transition-colors hover:border-ink/30 hover:text-ink disabled:opacity-40"
+          className="rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] text-ink-soft transition-colors hover:border-ink/30 hover:text-ink disabled:opacity-40"
         >
           Approve only
         </button>
@@ -57,7 +57,7 @@ export default function SuggestionActions({ id, status }: { id: string; status: 
           type="button"
           onClick={() => run("review")}
           disabled={Boolean(busy) || status === "REVIEWED"}
-          className="rounded-[2px] border border-line bg-surface px-2.5 py-1 text-[11px] text-ink-soft transition-colors hover:border-ink/30 hover:text-ink disabled:opacity-40"
+          className="rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] text-ink-soft transition-colors hover:border-ink/30 hover:text-ink disabled:opacity-40"
         >
           Mark reviewed
         </button>
@@ -65,7 +65,7 @@ export default function SuggestionActions({ id, status }: { id: string; status: 
           type="button"
           onClick={() => run("reject")}
           disabled={Boolean(busy) || status === "REJECTED"}
-          className="rounded-[2px] border border-destructive/30 bg-surface px-2.5 py-1 text-[11px] text-destructive transition-colors hover:bg-destructive/5 disabled:opacity-40"
+          className="rounded-full border border-destructive/30 bg-surface px-2.5 py-1 text-[11px] text-destructive transition-colors hover:bg-destructive/5 disabled:opacity-40"
         >
           Reject
         </button>

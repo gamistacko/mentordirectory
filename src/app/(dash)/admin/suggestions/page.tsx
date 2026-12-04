@@ -23,20 +23,20 @@ export default async function AdminSuggestionsPage() {
         title="Mentor suggestions"
         description="Every suggestion is reviewed by a person. Approving one can create a draft listing, but nothing is published and no one is contacted automatically."
         actions={
-          <span className="rounded-[2px] border border-line bg-surface px-2.5 py-1 text-[11px] text-ink-soft">
+          <span className="rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] text-ink-soft">
             {newCount} new
           </span>
         }
       />
 
       {suggestions.length === 0 ? (
-        <div className="mt-8 rounded-[3px] border border-dashed border-line bg-surface/60 px-6 py-12 text-center">
+        <div className="mt-8 rounded-xl border border-dashed border-line bg-surface/60 px-6 py-12 text-center">
           <p className="text-[13.5px] text-ink-soft">No suggestions have been submitted yet.</p>
         </div>
       ) : (
         <ul className="mt-6 space-y-3">
           {suggestions.map((suggestion) => (
-            <li key={suggestion.id} className="rounded-[3px] border border-line bg-surface">
+            <li key={suggestion.id} className="rounded-xl border border-line bg-surface">
               <div className="flex flex-wrap items-start justify-between gap-3 px-4 py-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -67,7 +67,7 @@ export default async function AdminSuggestionsPage() {
                     <span>{formatDate(suggestion.createdAt)}</span>
                   </div>
                   {suggestion.adminNotes ? (
-                    <p className="mt-2 rounded-[2px] border border-line bg-paper px-2 py-1 text-[11.5px] text-ink-soft">
+                    <p className="mt-2 rounded-full border border-line bg-paper px-2 py-1 text-[11.5px] text-ink-soft">
                       Note: {suggestion.adminNotes}
                     </p>
                   ) : null}

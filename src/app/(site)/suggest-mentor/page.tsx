@@ -64,7 +64,7 @@ export default async function SuggestMentorPage() {
           ) : null}
         </div>
 
-        <div className="rounded-[3px] border border-line bg-surface p-6 md:p-7">
+        <div className="rounded-xl border border-line bg-surface p-6 md:p-7">
           <SuggestMentorForm signedIn={Boolean(user)} />
         </div>
       </div>

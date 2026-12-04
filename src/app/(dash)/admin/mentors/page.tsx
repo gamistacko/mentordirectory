@@ -52,8 +52,8 @@ export default async function AdminMentorsPage({
             href={tab === "ALL" ? "/admin/mentors" : `/admin/mentors?status=${tab}`}
             className={
               active === tab
-                ? "rounded-[2px] bg-ink px-2.5 py-1 text-[11px] uppercase tracking-[0.06em] text-paper"
-                : "rounded-[2px] border border-line bg-surface px-2.5 py-1 text-[11px] uppercase tracking-[0.06em] text-ink-soft hover:border-ink/30"
+                ? "rounded-full bg-ink px-2.5 py-1 text-[11px] uppercase tracking-[0.06em] text-paper"
+                : "rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] uppercase tracking-[0.06em] text-ink-soft hover:border-ink/30"
             }
           >
             {tab.toLowerCase()} ({countFor(tab)})
@@ -61,7 +61,7 @@ export default async function AdminMentorsPage({
         ))}
       </div>
 
-      <div className="mt-5 overflow-x-auto rounded-[3px] border border-line bg-surface">
+      <div className="mt-5 overflow-x-auto rounded-xl border border-line bg-surface">
         <table className="w-full min-w-[860px] border-collapse text-left">
           <thead>
             <tr className="border-b border-line text-2xs uppercase tracking-[0.08em] text-ink-faint">

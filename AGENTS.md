@@ -4,6 +4,15 @@ A searchable directory of potential mentors. Next.js (App Router) + Prisma + Pos
 one process on port 3000. There is no separate API service: server components read the
 database directly, and mutations go through route handlers under `src/app/api`.
 
+## Design language
+
+Dark monochrome and high-contrast, in the structural language of grok-build.directory: near-black
+paper (`#0A0A0A`), `#111111` surfaces, off-white ink (`#F5F5F5`), grey secondary text, `#262626`
+hairlines, system sans everywhere. Pill-shaped buttons and controls (`rounded-full`), `rounded-xl`
+panels, dense ranked directory rows. No cream, no serif headings, no decorative gradients. Tokens
+live in `tailwind.config.ts` and the component classes (`.btn-*`, `.field`, `.eyebrow`, `.card`) in
+`src/app/globals.css`. `font-serif` is aliased to the sans stack so older markup stays consistent.
+
 ## Running it
 
 ```bash
@@ -26,14 +35,12 @@ If a change does not appear, `docker compose -f docker-compose.base44.yml restar
 
 ### Seed accounts (development only)
 
-| Role   | Email                        | Password      |
-| ------ | ---------------------------- | ------------- |
-| Admin  | admin@mentordirectory.dev    | Admin1234!    |
-| User   | alex@example.com             | Password123!  |
-| Mentor | amara@example.com            | Password123!  |
+| Role  | Email                     | Password   |
+| ----- | ------------------------- | ---------- |
+| Admin | admin@mentordirectory.dev | Admin1234! |
 
-All seeded mentor profiles are **fictional**. They exist to demonstrate the directory and
-are labelled as sample data in the site footer. Do not treat them as real people.
+The seed creates **no mentor profiles**. A directory of real people must not contain invented
+placeholders; real, reviewed profiles enter through `npm run db:import`.
 
 ## Environment
 
@@ -50,6 +57,24 @@ are labelled as sample data in the site footer. Do not treat them as real people
 - Type check: `docker compose -f docker-compose.base44.yml exec -T app npm run typecheck`
 - Public pages render without an account; `/dashboard`, `/mentor-dashboard`, and `/admin`
   are protected by `src/middleware.ts` (JWT cookie) and re-checked server-side.
+
+## Directory at scale
+
+The directory is designed for 100k+ profiles, most of which never sign up.
+
+- Listing pages paginate on the server (`PAGE_SIZE = 24`), search runs against the denormalised
+  lowercase `searchText` column, and sort keys are indexed (`status+createdAt`, `yearsExperience`,
+  `lastActiveAt`, `name`).
+- `prisma/seed.ts` creates `pg_trgm` and GIN indexes on `searchText` and `name` at boot, so
+  `contains`/`ILIKE` stays fast over six figures. On managed Postgres without `CREATE EXTENSION`
+  rights, create those indexes once from the dashboard; search still works without them, slower.
+- Filter facets are computed in Postgres with `DISTINCT unnest(...)` and cached for five minutes,
+  instead of loading every published row into the app.
+- Bulk load a researched dataset with `npm run db:import -- ./data/mentors.jsonl` (one JSON object
+  per line, upserted by slug in batches of 200). This is the landing point for an automated
+  pipeline: research/enrich an agent, write JSONL, import. Re-running a batch is idempotent.
+- `photoUrl` drives real profile pictures (a hosted URL or object-storage URL). Without one the UI
+  falls back to a neutral monogram. No placeholder portraits are seeded.
 
 ## Notes
 

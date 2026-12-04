@@ -42,7 +42,7 @@ export default async function MentorOverview({
           title="You do not have a mentor profile yet"
           description="Create a profile to appear in the directory and receive mentorship requests."
         />
-        <div className="mt-8 rounded-[3px] border border-line bg-surface p-8">
+        <div className="mt-8 rounded-xl border border-line bg-surface p-8">
           <p className="font-serif text-[22px] text-ink">Seven short sections, about ten minutes</p>
           <p className="mt-3 max-w-xl text-[13.5px] leading-6 text-ink-soft">
             Your background, the topics you can help with, your experience, and how you prefer to be
@@ -78,7 +78,7 @@ export default async function MentorOverview({
   return (
     <>
       {searchParams.welcome ? (
-        <div className="mb-6 rounded-[3px] border border-accent/30 bg-accent/[0.05] px-4 py-3">
+        <div className="mb-6 rounded-xl border border-accent/30 bg-accent/[0.05] px-4 py-3">
           <p className="text-[13px] text-accent">
             Profile saved. {mentor.status === "PENDING" ? "It is now waiting for review — usually within two working days." : "You can submit it for review whenever you are ready."}
           </p>
@@ -96,7 +96,7 @@ export default async function MentorOverview({
         }
       />
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[3px] border border-line bg-surface p-5">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-surface p-5">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <div>
             <p className="text-2xs uppercase tracking-[0.08em] text-ink-faint">Visibility</p>
@@ -134,7 +134,7 @@ export default async function MentorOverview({
           { label: "Total requests", value: totalRequests },
           { label: "Completion", value: `${completion}%` },
         ].map((stat) => (
-          <div key={stat.label} className="rounded-[3px] border border-line bg-surface p-4">
+          <div key={stat.label} className="rounded-xl border border-line bg-surface p-4">
             <p className="text-2xs uppercase tracking-[0.08em] text-ink-faint">{stat.label}</p>
             <p className="mt-2 font-serif text-[28px] leading-none text-ink">{stat.value}</p>
           </div>
@@ -142,7 +142,7 @@ export default async function MentorOverview({
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
-        <div className="rounded-[3px] border border-line bg-surface p-5">
+        <div className="rounded-xl border border-line bg-surface p-5">
           <div className="flex items-center justify-between gap-3">
             <p className="eyebrow">Profile completion</p>
             <span className="font-mono text-[11px] text-ink-faint">{completion}%</span>
@@ -168,7 +168,7 @@ export default async function MentorOverview({
           </ul>
         </div>
 
-        <div className="rounded-[3px] border border-ink bg-ink p-5 text-paper">
+        <div className="rounded-xl border border-ink bg-ink p-5 text-paper">
           <p className="text-2xs uppercase tracking-[0.1em] text-paper/40">Requests</p>
           <p className="mt-3 font-serif text-[26px] leading-none text-paper">
             {pendingCount === 0 ? "Nothing waiting" : plural(pendingCount, "request")}

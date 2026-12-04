@@ -17,44 +17,42 @@ export default function MentorCard({
     <Link
       href={`/mentor/${mentor.slug}`}
       className={cn(
-        "group flex h-full min-w-0 flex-col rounded-[3px] border border-line bg-surface p-5 transition-colors duration-200 hover:border-ink/25",
+        "group flex h-full min-w-0 flex-col rounded-xl border border-line bg-surface p-4 transition-colors duration-200 hover:border-ink/20 hover:bg-accent-wash",
         className,
       )}
     >
-      <div className="flex items-start gap-3.5">
-        <Avatar name={mentor.name} src={mentor.photoUrl} size={52} />
+      <div className="flex items-start gap-3">
+        <Avatar name={mentor.name} src={mentor.photoUrl} size={44} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <h3 className="truncate font-serif text-[17px] leading-tight text-ink transition-colors group-hover:text-accent">
-              {mentor.name}
-            </h3>
-            {mentor.verification === "VERIFIED" ? <VerifiedMark /> : null}
+            <h3 className="truncate text-[15px] font-medium leading-tight text-ink">{mentor.name}</h3>
+            {mentor.verification === "VERIFIED" ? <VerifiedMark compact /> : null}
           </div>
           <p className="mt-1 truncate text-[13px] leading-5 text-ink-soft">{mentor.headline}</p>
-          <p className="mt-0.5 truncate text-2xs uppercase tracking-[0.08em] text-ink-faint">
+          <p className="mt-0.5 truncate text-[11px] text-ink-faint">
             {[mentor.company, mentor.location].filter(Boolean).join(" · ")}
           </p>
         </div>
       </div>
 
-      <p className="mt-4 line-clamp-3 text-[13px] leading-6 text-ink-soft">
+      <p className="mt-3 line-clamp-3 text-[13px] leading-6 text-ink-soft">
         {truncate(mentor.bio, 190)}
       </p>
 
-      <div className="mt-4 flex flex-wrap gap-1.5">
+      <div className="mt-3 flex flex-wrap gap-1.5">
         {mentor.expertise.slice(0, 3).map((tag) => (
           <span
             key={tag}
-            className="rounded-[2px] border border-line px-1.5 py-0.5 text-2xs uppercase tracking-[0.06em] text-ink-soft"
+            className="rounded-full border border-line px-2 py-0.5 text-[11px] text-ink-soft"
           >
             {tag}
           </span>
         ))}
       </div>
 
-      <div className="mt-auto pt-5">
+      <div className="mt-auto pt-4">
         <div className="flex items-center justify-between gap-3 border-t border-line pt-3">
-          <span className="text-2xs uppercase tracking-[0.08em] text-ink-faint">
+          <span className="text-[11px] uppercase tracking-[0.08em] text-ink-faint">
             {yearsLabel(mentor.yearsExperience)} experience
           </span>
           <AvailabilityLine
@@ -64,7 +62,7 @@ export default function MentorCard({
           />
         </div>
         {showViewLink ? (
-          <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-medium text-ink transition-colors group-hover:text-accent">
+          <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-medium text-ink">
             View profile
             <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5">
               →

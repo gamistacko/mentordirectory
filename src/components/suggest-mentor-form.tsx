@@ -50,7 +50,7 @@ export default function SuggestMentorForm({ signedIn }: { signedIn: boolean }) {
 
   if (status === "sent") {
     return (
-      <div className="rounded-[3px] border border-line bg-surface p-8 text-center">
+      <div className="rounded-xl border border-line bg-surface p-8 text-center">
         <p className="font-serif text-2xl text-ink">Thank you — this is now in the review queue</p>
         <p className="mx-auto mt-3 max-w-md text-[13.5px] leading-6 text-ink-soft">
           A directory editor reads every suggestion. We do not publish a profile, or contact anyone,
@@ -192,7 +192,7 @@ export default function SuggestMentorForm({ signedIn }: { signedIn: boolean }) {
       </div>
 
       {error ? (
-        <p className="rounded-[3px] border border-destructive/30 bg-destructive/5 px-3 py-2 text-[12.5px] text-destructive">
+        <p className="rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-[12.5px] text-destructive">
           {error}
         </p>
       ) : null}

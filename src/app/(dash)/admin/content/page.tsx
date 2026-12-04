@@ -34,7 +34,7 @@ export default async function AdminContentPage() {
         description="Featured profiles, the platform announcement, and the informational pages shown in the footer."
       />
 
-      <section className="mt-6 rounded-[3px] border border-line bg-surface p-4">
+      <section className="mt-6 rounded-xl border border-line bg-surface p-4">
         <div className="flex items-center justify-between">
           <p className="eyebrow">Featured mentors</p>
           <Link href="/admin/mentors" className="text-[11px] text-ink-soft hover:text-ink">
@@ -69,7 +69,7 @@ export default async function AdminContentPage() {
             <p className="text-[11px] uppercase tracking-[0.08em] text-ink-faint">Recently published</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {recent.map((mentor) => (
-                <span key={mentor.id} className="inline-flex items-center gap-1 rounded-[2px] border border-line px-2 py-1">
+                <span key={mentor.id} className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-1">
                   <span className="text-[11.5px] text-ink-soft">{mentor.name}</span>
                   <AdminActionButton
                     label="Feature"
@@ -84,7 +84,7 @@ export default async function AdminContentPage() {
       </section>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <section className="rounded-[3px] border border-line bg-surface p-4">
+        <section className="rounded-xl border border-line bg-surface p-4">
           <p className="eyebrow">Platform announcement</p>
           <div className="mt-3">
             <AnnouncementForm />
@@ -109,7 +109,7 @@ export default async function AdminContentPage() {
           </ul>
         </section>
 
-        <section className="rounded-[3px] border border-line bg-surface p-4">
+        <section className="rounded-xl border border-line bg-surface p-4">
           <p className="eyebrow">How it reads</p>
           <p className="mt-3 text-[12.5px] leading-6 text-ink-soft">
             The directory is deliberately not a course platform, a social network, or a booking tool.

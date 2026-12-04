@@ -19,7 +19,7 @@ export default function DashNav({ items }: { items: DashNavItem[] }) {
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center justify-between gap-2 rounded-[2px] px-2.5 py-2 text-[13px] transition-colors",
+              "flex items-center justify-between gap-2 rounded-full px-2.5 py-2 text-[13px] transition-colors",
               active ? "bg-surface text-ink" : "text-ink-soft hover:bg-surface/70 hover:text-ink",
             )}
           >

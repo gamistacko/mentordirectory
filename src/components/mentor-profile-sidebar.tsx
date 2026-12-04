@@ -18,7 +18,7 @@ const LINK_LABELS: Record<string, string> = {
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-[3px] border border-line bg-surface p-5">
+    <div className="rounded-xl border border-line bg-surface p-5">
       <p className="eyebrow">{title}</p>
       <div className="mt-3 space-y-3">{children}</div>
     </div>

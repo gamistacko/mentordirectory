@@ -84,7 +84,7 @@ export function PageEditor({
   }
 
   return (
-    <div className="rounded-[3px] border border-line bg-surface p-4">
+    <div className="rounded-xl border border-line bg-surface p-4">
       <div className="flex items-center justify-between">
         <p className="eyebrow">/{slug}</p>
         <button type="button" onClick={save} disabled={status === "saving"} className="btn-outline px-3 py-1 text-[11px]">

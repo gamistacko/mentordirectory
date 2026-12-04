@@ -6,18 +6,13 @@ export default async function SiteHeader() {
   const user = await getCurrentUser();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
-      <div className="relative mx-auto flex h-16 max-w-shell items-center gap-6 px-5">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Mentor Directory, home">
-          <span className="grid h-8 w-8 place-items-center rounded-[2px] border border-ink/25 bg-surface font-serif text-[15px] leading-none text-ink">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/92 backdrop-blur-xl">
+      <div className="mx-auto flex h-14 w-full max-w-shell items-center justify-between gap-4 px-5 sm:px-6 md:h-[60px]">
+        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Mentor Directory, home">
+          <span className="grid h-6 w-6 place-items-center rounded-md bg-ink text-[11px] font-semibold leading-none text-paper">
             M
           </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-serif text-[16px] tracking-tight text-ink">Mentor Directory</span>
-            <span className="mt-1 hidden text-[9px] uppercase tracking-[0.18em] text-ink-faint sm:block">
-              People worth learning from
-            </span>
-          </span>
+          <span className="text-[15px] font-semibold tracking-[-0.02em] text-ink">Mentor Directory</span>
         </Link>
         <HeaderNav user={user ? { name: user.name, role: user.role, image: user.image } : null} />
       </div>

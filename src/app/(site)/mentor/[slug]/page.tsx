@@ -113,7 +113,7 @@ export default async function MentorPage({ params }: { params: { slug: string } 
                     <Link
                       key={tag}
                       href={`/mentors?expertise=${encodeURIComponent(tag)}`}
-                      className="rounded-[2px] border border-line bg-surface px-2 py-0.5 text-2xs uppercase tracking-[0.06em] text-ink-soft transition-colors hover:border-ink/30 hover:text-ink"
+                      className="rounded-full border border-line bg-surface px-2 py-0.5 text-2xs uppercase tracking-[0.06em] text-ink-soft transition-colors hover:border-ink/30 hover:text-ink"
                     >
                       {tag}
                     </Link>

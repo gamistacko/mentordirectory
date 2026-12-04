@@ -60,7 +60,7 @@ export default function HowItWorksPage() {
             </p>
           </div>
           <div className="border-t border-line pt-4">
-            <p className="text-2xs uppercase tracking-[0.1em] text-[#8A6C2F]">Potential mentors</p>
+            <p className="text-2xs uppercase tracking-[0.1em] text-ink-faint">Potential mentors</p>
             <p className="mt-2 text-[13.5px] leading-6 text-ink-soft">
               Accomplished people whose experience makes them worth approaching, even though they have
               not formally offered to mentor anyone. A specific, well-written request is the whole

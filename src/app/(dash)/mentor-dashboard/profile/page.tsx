@@ -25,7 +25,7 @@ export default async function MentorProfilePage() {
     return (
       <>
         <PageHeading eyebrow="Edit profile" title="No mentor profile yet" />
-        <div className="mt-8 rounded-[3px] border border-line bg-surface p-8">
+        <div className="mt-8 rounded-xl border border-line bg-surface p-8">
           <p className="text-[13.5px] leading-6 text-ink-soft">
             Create a mentor profile first, then you can edit every section from here.
           </p>
