@@ -52,9 +52,13 @@ export default function MentorCard({
 
       <div className="mt-auto pt-4">
         <div className="flex items-center justify-between gap-3 border-t border-line pt-3">
-          <span className="text-[11px] uppercase tracking-[0.08em] text-ink-faint">
-            {yearsLabel(mentor.yearsExperience)} experience
-          </span>
+          {mentor.yearsExperience > 0 ? (
+            <span className="text-[11px] uppercase tracking-[0.08em] text-ink-faint">
+              {yearsLabel(mentor.yearsExperience)} experience
+            </span>
+          ) : (
+            <span />
+          )}
           <AvailabilityLine
             availability={mentor.availability}
             acceptingRequests={mentor.acceptingRequests}

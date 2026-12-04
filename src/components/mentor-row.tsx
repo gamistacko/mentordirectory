@@ -45,7 +45,9 @@ export default function MentorRow({
         </p>
       </div>
       <div className="hidden shrink-0 flex-col items-end gap-1 pl-2 sm:flex">
-        <span className="text-xs tabular-nums text-ink-soft">{mentor.yearsExperience} yrs</span>
+        {mentor.yearsExperience > 0 ? (
+          <span className="text-xs tabular-nums text-ink-soft">{mentor.yearsExperience} yrs</span>
+        ) : null}
         <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.08em] text-ink-faint">
           <span className={cn("h-1.5 w-1.5 rounded-full", open ? "bg-ink" : "bg-ink-faint/60")} />
           {open ? "Open" : "Closed"}

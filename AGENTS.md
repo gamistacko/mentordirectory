@@ -102,8 +102,12 @@ The directory is designed for 100k+ profiles, most of which never sign up.
   contacts and research metadata.
 - `/admin/research` is the research queue and dashboard. Every number is a live database count.
   Milestones (100 / 250 / 500 / 750 / 1,000 verified) only advance when verified records exist.
-- The first batch is deliberately small: 6 verified profiles and 3 partial records waiting for a
-  second source. Never fill the gap with invented people or details; report the real count.
+- The directory currently holds 106 verified profiles and 3 partial records waiting for a second
+  source. The 100-profile opt-in batch comes from the Awesome OSS Mentors list
+  (`github.com/lenadroid/awesome-oss-mentors`), whose contributors volunteered to help first-time
+  contributors; every record cites that list and the person's public profile. Experience years are
+  unknown for that batch and display as blank, not zero. Never fill the gap with invented people or
+  details; report the real count.
 
 ## Notes
 
